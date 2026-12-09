@@ -1835,8 +1835,15 @@
         /* -------------------------------------------------------------------
          * 6. KHU VỰC 2 – BÍ MẬT CỦA BÓNG CÂY
          * ------------------------------------------------------------------- */
+        function getZoneStateKey(zone) {
+            const map = { zone1: 'z1', zone2: 'z2', zone3: 'z3', zone4: 'z4' };
+            return map[zone] || zone;
+        }
+
         function toggleMathLens(zone) {
-            state[zone].lens = !state[zone].lens;
+            const key = getZoneStateKey(zone);
+            if (!state[key]) return;
+            state[key].lens = !state[key].lens;
             if (zone === 'zone2') renderZone2();
             if (zone === 'zone3') renderZone3();
             if (zone === 'zone4') renderZone4();
@@ -1845,8 +1852,9 @@
         function updateLensButtonUI(zone) {
             const btn = document.getElementById(`btn-lens-${zone}`);
             const lbl = document.getElementById(`label-lens-${zone}`);
-            const active = state[zone].lens;
-            if (!btn || !lbl) return;
+            const key = getZoneStateKey(zone);
+            if (!btn || !lbl || !state[key]) return;
+            const active = state[key].lens;
             btn.className = active
                 ? 'px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-lg transition flex items-center gap-2.5 border-2 bg-blue-600 text-white border-blue-700'
                 : 'px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-md transition flex items-center gap-2.5 border-2 bg-white hover:bg-blue-50 text-blue-700 border-blue-300';
