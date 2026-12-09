@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THALES LIFE 8 – Đo Những Điều Không Thể Chạm Tới</title>
+    <!-- Tải phông chữ tiếng Việt chuẩn Be Vietnam Pro & phông dự phòng -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        tblue: '#2563EB',
+                        tteal: '#14B8A6',
+                        tgreen: '#22C55E',
+                        tamber: '#F59E0B',
+                        tsky: '#E0F2FE',
+                        tcream: '#FFFBEB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thiết lập cơ bản & Bảng màu chủ đạo */
+        :root {
+            --c-blue: #2563EB;
+            --c-teal: #14B8A6;
+            --c-green: #22C55E;
+            --c-amber: #F59E0B;
+            --c-sky: #E0F2FE;
+            --c-cream: #FFFBEB;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #F0FDFA 48%, #FFFBEB 100%);
+            color: #0F172A;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Họa tiết lưới hình học nền tinh tế */
+        .math-bg-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(20, 184, 166, 0.07) 0%, transparent 45%),
+                linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Trình bày Phân số toán học chuẩn xác (Tử số / Gạch ngang / Mẫu số) */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+        .frac .num {
+            border-bottom: 2.5px solid currentColor;
+            padding: 0 5px 2px 5px;
+            display: block;
+            text-align: center;
+        }
+        .frac .den {
+            padding: 2px 5px 0 5px;
+            display: block;
+            text-align: center;
+        }
+
+        /* Hệ thống Color Link (Liên kết màu sắc toán học) */
+        .cl-item {
+            cursor: pointer;
+            padding: 1px 4px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        .cl-orange { color: #D97706; background-color: rgba(245, 158, 11, 0.12); }
+        .cl-green  { color: #15803D; background-color: rgba(34, 197, 94, 0.12); }
+        .cl-blue   { color: #1D4ED8; background-color: rgba(37, 99, 235, 0.12); }
+
+        .cl-item:hover, .cl-item.cl-active {
+            transform: scale(1.06);
+            box-shadow: 0 0 0 2px currentColor;
+            font-weight: 800;
+        }
+        .cl-orange:hover, .cl-orange.cl-active { background-color: rgba(245, 158, 11, 0.28); }
+        .cl-green:hover, .cl-green.cl-active   { background-color: rgba(34, 197, 94, 0.28); }
+        .cl-blue:hover, .cl-blue.cl-active     { background-color: rgba(37, 99, 235, 0.28); }
+
+        /* Highlight đoạn thẳng SVG khi Color Link kích hoạt */
+        .svg-seg {
+            cursor: pointer;
+            transition: stroke-width 0.2s ease, opacity 0.25s ease, filter 0.2s ease;
+        }
+        .svg-seg-highlighted {
+            stroke-width: 8px !important;
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+        }
+
+        /* Hiệu ứng chuyển động thiên nhiên (Tự động tắt khi bật chế độ Giảm chuyển động) */
+        @keyframes floatCloud {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(22px); }
+            100% { transform: translateX(0px); }
+        }
+        @keyframes swayLeaf {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(2.2deg); }
+        }
+        @keyframes riverWave {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -48; }
+        }
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-cloud { animation: floatCloud 11s ease-in-out infinite; }
+        .anim-cloud-slow { animation: floatCloud 16s ease-in-out infinite reverse; }
+        .anim-leaf { transform-origin: bottom center; animation: swayLeaf 4.5s ease-in-out infinite; }
+        .anim-wave { stroke-dasharray: 14 10; animation: riverWave 2.8s linear infinite; }
+        .anim-sun { transform-origin: center; animation: sunPulse 5s ease-in-out infinite; }
+        .anim-enter { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        body.reduce-motion .anim-cloud,
+        body.reduce-motion .anim-cloud-slow,
+        body.reduce-motion .anim-leaf,
+        body.reduce-motion .anim-wave,
+        body.reduce-motion .anim-sun,
+        body.reduce-motion .anim-enter {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* Tùy chỉnh thanh trượt (Range Input) thân thiện màn hình cảm ứng & máy chiếu */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            background: #CBD5E1;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2563EB;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Thẻ khu vực khám phá trên Trang chủ */
+        .zone-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .zone-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.15);
+        }
+
+        /* Chế độ mở rộng nội dung khi trình duyệt chặn Fullscreen API trong iframe */
+        body.expanded-stage header,
+        body.expanded-stage footer {
+            display: none !important;
+        }
+        body.expanded-stage main {
+            max-width: 100% !important;
+            padding: 8px 14px !important;
+        }
+
+        /* Thanh cuộn tinh gọn */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+    </style>
+</head>
+<body class="math-bg-pattern flex flex-col min-h-screen select-none sm:select-auto">
+
+    <!-- ===================================================================== -->
+    <!-- THANH ĐIỀU HƯỚNG & MỤC LỤC CHÍNH                                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-200 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo & Thương hiệu -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')" title="Về Trang chủ THALES LAND">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-600 via-teal-500 to-emerald-500 flex items-center justify-center text-white shadow-md">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <polygon points="12 3 21 20 3 20" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="6.8" y1="13" x2="17.2" y2="13" stroke="#FDE047" stroke-width="2.6"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-extrabold text-lg sm:text-xl tracking-tight text-blue-700 leading-none">THALES LIFE 8</div>
+                    <div class="text-xs font-semibold text-teal-700 hidden sm:block mt-0.5">Toán 8 • Kết nối tri thức với cuộc sống</div>
+                </div>
+            </div>
+
+            <!-- Mục lục 6 khu vực -->
+            <nav aria-label="Mục lục học liệu" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto max-w-full py-1">
+                <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap">
+                    Trang chủ
+                </button>
+                <button data-nav="zone1" onclick="navigateTo('zone1')" class="nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap">
+                    1. Giải mã Thalès
+                </button>
+                <button data-nav="zone2" onclick="navigateTo('zone2')" class="nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap">
+                    2. Bí mật bóng cây
+                </button>
+                <button data-nav="zone3" onclick="navigateTo('zone3')" class="nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap">
+                    3. Chinh phục chiều cao
+                </button>
+                <button data-nav="zone4" onclick="navigateTo('zone4')" class="nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap">
+                    4. Bên kia sông
+                </button>
+                <button data-nav="guide" onclick="navigateTo('guide')" class="nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap">
+                    Hướng dẫn
+                </button>
+            </nav>
+
+            <!-- Cụm nút công cụ lớp học (Quay lại, Tiếp theo, Khôi phục, Nhạc nền, Giảm chuyển động, Toàn màn hình) -->
+            <div class="flex items-center gap-1.5">
+                <button id="btn-prev-zone" onclick="prevZone()" title="Khu vực trước" class="p-2.5 rounded-xl bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 font-bold transition flex items-center gap-1 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span class="hidden xl:inline">Quay lại</span>
+                </button>
+                <button id="btn-next-zone" onclick="nextZone()" title="Khu vực tiếp theo" class="p-2.5 rounded-xl bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 font-bold transition flex items-center gap-1 text-sm">
+                    <span class="hidden xl:inline">Tiếp theo</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="resetCurrentZone()" title="Khôi phục mô hình mặc định" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold transition flex items-center gap-1 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span class="hidden 2xl:inline">Khôi phục</span>
+                </button>
+                <!-- Nhạc nền không lời -->
+                <div class="flex items-center bg-teal-50 border border-teal-200 rounded-xl px-1.5 py-1">
+                    <button id="btn-music" onclick="toggleMusic()" title="Bật/Tắt nhạc nền không lời nhẹ nhàng" class="p-1.5 rounded-lg text-teal-800 hover:bg-teal-100 font-bold text-sm flex items-center gap-1">
+                        <span id="music-icon">🔇</span>
+                        <span class="hidden lg:inline text-xs" id="music-label">Nhạc: Tắt</span>
+                    </button>
+                    <input id="music-vol" type="range" min="0" max="100" value="35" oninput="changeMusicVolume(this.value)" title="Âm lượng nhạc nền" class="w-12 sm:w-16 h-1.5 ml-1 hidden sm:block">
+                </div>
+                <!-- Giảm chuyển động -->
+                <button id="btn-motion" onclick="toggleReduceMotion()" title="Bật/Tắt chế độ giảm chuyển động" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                    ✨ <span class="hidden xl:inline" id="motion-label">Hiệu ứng: Bật</span>
+                </button>
+                <!-- Toàn màn hình -->
+                <button id="btn-fullscreen" onclick="toggleFullScreen()" title="Toàn màn hình trình chiếu" class="p-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    <span class="hidden lg:inline">Toàn màn hình</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nút thoát chế độ mở rộng khi fullscreen trong iframe -->
+    <button id="btn-exit-expanded" onclick="toggleFullScreen()" class="hidden fixed top-3 right-3 z-50 px-4 py-2 rounded-xl bg-slate-900/85 text-white font-bold text-sm shadow-lg hover:bg-slate-800">
+        ✕ Thu nhỏ màn hình
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- KHU VỰC NỘI DUNG CHÍNH                                                -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- ================================================================= -->
+        <!-- 0. TRANG CHỦ – THALES LAND                                        -->
+        <!-- ================================================================= -->
+        <section id="view-home" class="anim-enter space-y-6">
+            <!-- Bức tranh thế giới toán học thu nhỏ 2.5D bằng SVG -->
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border-2 border-sky-200 bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-100">
+                <svg viewBox="0 0 1440 520" class="w-full h-[340px] sm:h-[430px] lg:h-[490px] block object-cover" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="55%" stop-color="#BAE6FD"/>
+                            <stop offset="100%" stop-color="#FEF9C3"/>
+                        </linearGradient>
+                        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#6EE7B7"/>
+                            <stop offset="100%" stop-color="#10B981"/>
+                        </linearGradient>
+                        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#86EFAC"/>
+                            <stop offset="100%" stop-color="#22C55E"/>
+                        </linearGradient>
+                        <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0EA5E9"/>
+                            <stop offset="50%" stop-color="#2563EB"/>
+                            <stop offset="100%" stop-color="#14B8A6"/>
+                        </linearGradient>
+                        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
+                            <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Bầu trời -->
+                    <rect width="1440" height="520" fill="url(#skyGrad)"/>
+
+                    <!-- Mặt trời & tia nắng -->
+                    <g class="anim-sun" transform="translate(175, 105)">
+                        <circle r="115" fill="url(#sunGlow)"/>
+                        <circle r="44" fill="#FBBF24" stroke="#FEF08A" stroke-width="5"/>
+                        <g stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.65">
+                            <line x1="0" y1="-60" x2="0" y2="-80"/>
+                            <line x1="0" y1="60" x2="0" y2="80"/>
+                            <line x1="-60" y1="0" x2="-80" y2="0"/>
+                            <line x1="60" y1="0" x2="80" y2="0"/>
+                            <line x1="42" y1="42" x2="58" y2="58"/>
+                            <line x1="-42" y1="-42" x2="-58" y2="-58"/>
+                            <line x1="42" y1="-42" x2="58" y2="-58"/>
+                            <line x1="-42" y1="42" x2="-58" y2="58"/>
+                        </g>
+                    </g>
+
+                    <!-- Đám mây trắng chuyển động nhẹ -->
+                    <g class="anim-cloud" fill="#FFFFFF" opacity="0.9">
+                        <ellipse cx="380" cy="85" rx="58" ry="24"/>
+                        <ellipse cx="425" cy="78" rx="46" ry="26"/>
+                        <ellipse cx="340" cy="92" rx="38" ry="18"/>
+                    </g>
+                    <g class="anim-cloud-slow" fill="#FFFFFF" opacity="0.88">
+                        <ellipse cx="1120" cy="95" rx="66" ry="25"/>
+                        <ellipse cx="1170" cy="86" rx="48" ry="27"/>
+                        <ellipse cx="1075" cy="100" rx="42" ry="19"/>
+                    </g>
+
+                    <!-- Họa tiết hình học toán học mờ trên bầu trời -->
+                    <g stroke="#2563EB" stroke-width="2" fill="none" opacity="0.16">
+                        <polygon points="720,42 825,195 615,195"/>
+                        <line x1="665" y1="120" x2="775" y2="120" stroke-dasharray="6 4"/>
+                        <circle cx="940" cy="125" r="34"/>
+                        <line x1="900" y1="125" x2="980" y2="125"/>
+                    </g>
+
+                    <!-- Đồi xanh phía sau -->
+                    <path d="M0,335 Q340,250 720,320 T1440,300 L1440,520 L0,520 Z" fill="url(#hillBack)"/>
+
+                    <!-- Tòa nhà trường học 3 tầng bên phải (2.5D) -->
+                    <g transform="translate(1030, 175)">
+                        <!-- Bóng tòa nhà -->
+                        <polygon points="10,205 260,205 290,225 40,225" fill="rgba(15,23,42,0.14)"/>
+                        <!-- Mặt hông 2.5D -->
+                        <polygon points="230,30 265,45 265,205 230,205" fill="#D97706"/>
+                        <!-- Thân chính 3 tầng -->
+                        <rect x="10" y="30" width="220" height="175" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+                        <!-- Mái ngói đỏ cam -->
+                        <polygon points="0,32 120,0 240,32" fill="#EA580C"/>
+                        <polygon points="120,0 240,32 272,46 230,30" fill="#C2410C"/>
+                        <!-- Cửa sổ 3 tầng -->
+                        <g fill="#38BDF8" stroke="#0284C7" stroke-width="2">
+                            <rect x="30" y="48" width="34" height="28" rx="4"/>
+                            <rect x="82" y="48" width="34" height="28" rx="4"/>
+                            <rect x="134" y="48" width="34" height="28" rx="4"/>
+                            <rect x="184" y="48" width="30" height="28" rx="4"/>
+
+                            <rect x="30" y="96" width="34" height="28" rx="4"/>
+                            <rect x="82" y="96" width="34" height="28" rx="4"/>
+                            <rect x="134" y="96" width="34" height="28" rx="4"/>
+                            <rect x="184" y="96" width="30" height="28" rx="4"/>
+
+                            <rect x="30" y="144" width="34" height="28" rx="4"/>
+                            <rect x="184" y="144" width="30" height="28" rx="4"/>
+                        </g>
+                        <!-- Cửa chính -->
+                        <rect x="94" y="146" width="52" height="59" rx="5" fill="#92400E"/>
+                        <!-- Cờ đỏ sao vàng trên nóc -->
+                        <line x1="120" y1="0" x2="120" y2="-34" stroke="#475569" stroke-width="3"/>
+                        <rect x="120" y="-34" width="34" height="22" fill="#EF4444"/>
+                        <polygon points="137,-28 139,-23 144,-23 140,-20 141,-15 137,-18 133,-15 134,-20 130,-23 135,-23" fill="#FACC15"/>
+                    </g>
+
+                    <!-- Thảm cỏ sân trường phía trước -->
+                    <path d="M0,360 Q480,330 960,375 T1440,365 L1440,520 L0,520 Z" fill="url(#hillFront)"/>
+
+                    <!-- Dòng sông xanh uốn lượn phía dưới -->
+                    <path d="M0,445 Q420,415 860,455 T1440,440 L1440,520 L0,520 Z" fill="url(#riverGrad)"/>
+                    <path d="M120,472 Q360,455 620,478" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round" class="anim-wave"/>
+                    <path d="M780,482 Q1040,464 1320,485" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round" class="anim-wave"/>
+
+                    <!-- Cây cổ thụ xanh mát bên trái -->
+                    <g transform="translate(150, 215)">
+                        <!-- Bóng đổ cây trên sân -->
+                        <ellipse cx="135" cy="185" rx="95" ry="18" fill="rgba(15, 23, 42, 0.16)"/>
+                        <!-- Thân cây -->
+                        <path d="M55,185 L65,95 L88,95 L98,185 Z" fill="#78350F"/>
+                        <!-- Tán lá chuyển động nhẹ -->
+                        <g class="anim-leaf">
+                            <circle cx="76" cy="70" r="56" fill="#15803D"/>
+                            <circle cx="42" cy="88" r="42" fill="#16A34A"/>
+                            <circle cx="112" cy="86" r="44" fill="#22C55E"/>
+                            <circle cx="76" cy="42" r="40" fill="#4ADE80"/>
+                        </g>
+                    </g>
+
+                    <!-- Biểu tượng thước đo & tam giác Thalès trang trí bên góc -->
+                    <g transform="translate(365, 345) rotate(-8)">
+                        <rect x="0" y="0" width="110" height="22" rx="4" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                        <line x1="15" y1="0" x2="15" y2="9" stroke="#78350F" stroke-width="2"/>
+                        <line x1="30" y1="0" x2="30" y2="12" stroke="#78350F" stroke-width="2"/>
+                        <line x1="45" y1="0" x2="45" y2="9" stroke="#78350F" stroke-width="2"/>
+                        <line x1="60" y1="0" x2="60" y2="12" stroke="#78350F" stroke-width="2"/>
+                        <line x1="75" y1="0" x2="75" y2="9" stroke="#78350F" stroke-width="2"/>
+                        <line x1="90" y1="0" x2="90" y2="12" stroke="#78350F" stroke-width="2"/>
+                    </g>
+                </svg>
+
+                <!-- Lớp nội dung tiêu đề trung tâm nổi bật -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-white/35 via-white/55 to-white/75 backdrop-blur-[2px]">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-md mb-3">
+                        <span>📐 TOÁN 8 • CHƯƠNG IV • BÀI 15: ĐỊNH LÍ THALÈS TRONG TAM GIÁC</span>
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-blue-600 to-teal-600 tracking-tight leading-tight drop-shadow-sm">
+                        THALES LIFE 8
+                    </h1>
+                    <p class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-amber-600 mt-1.5 tracking-wide">
+                        ĐO NHỮNG ĐIỀU KHÔNG THỂ CHẠM TỚI
+                    </p>
+                    <div class="max-w-3xl mt-3 bg-white/85 border border-sky-200 rounded-2xl px-5 py-3 shadow-sm">
+                        <p class="text-base sm:text-lg lg:text-xl font-bold text-slate-800">
+                            “Một đường thẳng song song – Mở ra thế giới của những phép đo kỳ diệu.”
+                        </p>
+                        <p class="text-sm sm:text-base font-medium text-teal-700 mt-1">
+                            “Không cần trèo cao – Không cần vượt sông – Toán học giúp ta đo cả thế giới.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bốn thẻ khu vực khám phá -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Thẻ 1: Giải mã Thalès -->
+                <div onclick="navigateTo('zone1')" class="zone-card cursor-pointer rounded-3xl bg-white border-2 border-blue-200 p-5 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100 flex items-center justify-center mb-4 border border-blue-100">
+                            <svg class="w-24 h-24" viewBox="0 0 100 100">
+                                <polygon points="50,12 88,86 12,86" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="3.5" stroke-linejoin="round"/>
+                                <line x1="28" y1="54" x2="72" y2="54" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="50" cy="12" r="4" fill="#1E3A8A"/>
+                                <circle cx="28" cy="54" r="4" fill="#D97706"/>
+                                <circle cx="72" cy="54" r="4" fill="#D97706"/>
+                                <circle cx="12" cy="86" r="4" fill="#1E3A8A"/>
+                                <circle cx="88" cy="86" r="4" fill="#1E3A8A"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">Khu vực 1</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">GIẢI MÃ THALÈS</h2>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">
+                            Khám phá định lí Thalès thuận, định lí đảo và hệ quả qua mô hình hình học động chính xác.
+                        </p>
+                    </div>
+                    <button class="mt-4 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow transition">
+                        Khám phá ngay →
+                    </button>
+                </div>
+
+                <!-- Thẻ 2: Bí mật của bóng cây -->
+                <div onclick="navigateTo('zone2')" class="zone-card cursor-pointer rounded-3xl bg-white border-2 border-emerald-200 p-5 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-gradient-to-br from-emerald-50 to-amber-50 flex items-center justify-center mb-4 border border-emerald-100">
+                            <svg class="w-24 h-24" viewBox="0 0 100 100">
+                                <circle cx="20" cy="20" r="10" fill="#F59E0B"/>
+                                <line x1="32" y1="26" x2="88" y2="82" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <rect x="36" y="42" width="7" height="40" fill="#78350F"/>
+                                <circle cx="39.5" cy="36" r="18" fill="#22C55E"/>
+                                <line x1="65" y1="62" x2="65" y2="82" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="25" y1="82" x2="90" y2="82" stroke="#15803D" stroke-width="3.5"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Khu vực 2</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">BÍ MẬT CỦA BÓNG CÂY</h2>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">
+                            Đo chiều cao cây cổ thụ trong sân trường nhờ tia nắng Mặt Trời và một chiếc cọc thẳng đứng.
+                        </p>
+                    </div>
+                    <button class="mt-4 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow transition">
+                        Khám phá ngay →
+                    </button>
+                </div>
+
+                <!-- Thẻ 3: Chinh phục chiều cao -->
+                <div onclick="navigateTo('zone3')" class="zone-card cursor-pointer rounded-3xl bg-white border-2 border-amber-200 p-5 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center mb-4 border border-amber-100">
+                            <svg class="w-24 h-24" viewBox="0 0 100 100">
+                                <rect x="62" y="18" width="26" height="66" rx="3" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+                                <line x1="42" y1="44" x2="42" y2="84" stroke="#14B8A6" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="18" cy="56" r="5" fill="#2563EB"/>
+                                <line x1="18" y1="61" x2="18" y2="84" stroke="#2563EB" stroke-width="3.5"/>
+                                <line x1="18" y1="56" x2="62" y2="18" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <line x1="10" y1="84" x2="92" y2="84" stroke="#475569" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Khu vực 3</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">CHINH PHỤC CHIỀU CAO</h2>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">
+                            Xác định chiều cao tòa nhà ba tầng bằng cọc ngắm và đường nhìn thẳng qua đỉnh cọc.
+                        </p>
+                    </div>
+                    <button class="mt-4 w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow transition">
+                        Khám phá ngay →
+                    </button>
+                </div>
+
+                <!-- Thẻ 4: Khoảng cách bên kia sông -->
+                <div onclick="navigateTo('zone4')" class="zone-card cursor-pointer rounded-3xl bg-white border-2 border-teal-200 p-5 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-gradient-to-br from-teal-50 to-cyan-100 flex items-center justify-center mb-4 border border-teal-100">
+                            <svg class="w-24 h-24" viewBox="0 0 100 100">
+                                <rect x="10" y="18" width="80" height="28" rx="4" fill="#38BDF8"/>
+                                <circle cx="50" cy="14" r="4.5" fill="#EF4444"/>
+                                <line x1="50" y1="14" x2="50" y2="86" stroke="#2563EB" stroke-width="3"/>
+                                <line x1="50" y1="56" x2="72" y2="56" stroke="#F59E0B" stroke-width="3.5"/>
+                                <line x1="50" y1="86" x2="86" y2="86" stroke="#14B8A6" stroke-width="3.5"/>
+                                <line x1="50" y1="14" x2="86" y2="86" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">Khu vực 4</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">KHOẢNG CÁCH BÊN KIA SÔNG</h2>
+                        <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">
+                            Đo bề rộng dòng sông từ trên bờ an toàn mà không cần thuyền hay thiết bị vượt sông.
+                        </p>
+                    </div>
+                    <button class="mt-4 w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow transition">
+                        Khám phá ngay →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 1. KHU VỰC 1 – GIẢI MÃ THALÈS (THUẬN - ĐẢO - HỆ QUẢ)              -->
+        <!-- ================================================================= -->
+        <section id="view-zone1" class="hidden anim-enter space-y-5">
+            <!-- Header khu vực & 3 Tab chuyên môn -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-blue-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Khu vực 1 • Hình thành kiến thức</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 mt-1">GIẢI MÃ ĐỊNH LÍ THALÈS</h2>
+                </div>
+                <!-- 3 Tab -->
+                <div class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <button id="z1-tab-thuan" onclick="switchZone1Tab('thuan')" class="px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg transition bg-blue-600 text-white shadow">
+                        1. Định lí Thalès thuận
+                    </button>
+                    <button id="z1-tab-dao" onclick="switchZone1Tab('dao')" class="px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg transition text-slate-700 hover:bg-white">
+                        2. Định lí Thalès đảo
+                    </button>
+                    <button id="z1-tab-hequa" onclick="switchZone1Tab('hequa')" class="px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg transition text-slate-700 hover:bg-white">
+                        3. Hệ quả định lí Thalès
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bố cục chính: 65% Hình học động bên trái | 35% Kiến thức & Điều khiển bên phải -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Cột hình học động SVG (7/12 ~ 60%) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-blue-200 p-4 sm:p-5 shadow-md flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div id="z1-canvas-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 font-bold text-sm sm:text-base border border-blue-200">
+                            Mô hình hình học động • Kéo điểm D hoặc dùng thanh trượt
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-500">
+                            💡 Nhấn vào đoạn thẳng để tô sáng Color Link
+                        </div>
+                    </div>
+
+                    <!-- Khung SVG chính xác tuyệt đối theo tọa độ -->
+                    <div class="relative w-full bg-gradient-to-b from-sky-50/70 to-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <svg id="svg-zone1" viewBox="0 0 760 500" class="w-full h-auto max-h-[540px] block touch-none"></svg>
+                    </div>
+
+                    <!-- Bảng số liệu cập nhật đồng bộ theo thời gian thực -->
+                    <div id="z1-live-table" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-center">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Cột kiến thức, Step Vision & Điều khiển (5/12 ~ 40%) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Phát biểu định lí -->
+                    <div class="bg-gradient-to-br from-blue-50 to-sky-50 rounded-3xl p-5 border-2 border-blue-200 shadow-sm">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-1" id="z1-statement-title">Phát biểu Định lí Thalès thuận</div>
+                        <p id="z1-statement-text" class="text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed">
+                            “Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.”
+                        </p>
+                    </div>
+
+                    <!-- Bảng điều khiển tương tác thông số -->
+                    <div id="z1-controls-box" class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-4">
+                        <!-- Render động theo từng tab -->
+                    </div>
+
+                    <!-- Hệ thống Step Vision – Minh họa từng bước -->
+                    <div id="z1-step-box" class="bg-white rounded-3xl p-5 border-2 border-teal-200 shadow-sm space-y-3">
+                        <!-- Render Step Vision -->
+                    </div>
+
+                    <!-- Công thức & Tỉ lệ thức chuẩn toán học -->
+                    <div id="z1-formula-box" class="bg-amber-50/80 rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-3">
+                        <!-- Render công thức động -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng ghi nhớ phân biệt 3 nội dung ở cuối Khu vực 1 -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blue-200 shadow-sm">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-blue-800 mb-4 flex items-center gap-2">
+                    <span>📌 BẢNG GHI NHỚ PHÂN BIỆT NHANH</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                        <div class="font-extrabold text-lg text-blue-800">1. Định lí Thalès thuận</div>
+                        <p class="text-base text-slate-700 mt-1">Từ <strong>song song</strong> (<span class="font-bold text-blue-700">DE ∥ BC</span>) suy ra <strong>các đoạn thẳng tương ứng tỉ lệ</strong> trên hai cạnh bị cắt.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+                        <div class="font-extrabold text-lg text-teal-800">2. Định lí Thalès đảo</div>
+                        <p class="text-base text-slate-700 mt-1">Từ <strong>các đoạn thẳng tương ứng tỉ lệ</strong> suy ra đường thẳng đó <strong>song song</strong> với cạnh còn lại (<span class="font-bold text-teal-700">DE ∥ BC</span>).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="font-extrabold text-lg text-amber-800">3. Hệ quả định lí Thalès</div>
+                        <p class="text-base text-slate-700 mt-1">Tạo thành tam giác mới có <strong>ba cạnh tương ứng tỉ lệ</strong> với ba cạnh của tam giác đã cho (kể cả cặp cạnh song song <span class="font-bold text-amber-700">DE / BC</span>).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. KHU VỰC 2 – BÍ MẬT CỦA BÓNG CÂY                                -->
+        <!-- ================================================================= -->
+        <section id="view-zone2" class="hidden anim-enter space-y-5">
+            <!-- Header khu vực -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-emerald-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Khu vực 2 • Ứng dụng thực tiễn 1</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 mt-1">BÍ MẬT CỦA BÓNG CÂY</h2>
+                    <p class="text-base sm:text-lg font-semibold text-emerald-800 mt-0.5">
+                        ❓ “Làm thế nào để biết chiều cao của cây cổ thụ mà không cần trèo lên cây?”
+                    </p>
+                </div>
+                <!-- Nút Math Lens đặc trưng -->
+                <button id="btn-lens-zone2" onclick="toggleMathLens('zone2')" class="px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-md transition flex items-center gap-2.5 border-2">
+                    <span class="text-2xl">🔍</span>
+                    <span id="label-lens-zone2">Bật Ống kính Toán học (Math Lens)</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Cột hình minh họa sân trường + lớp phủ hình học SVG -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-emerald-200 p-4 sm:p-5 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-sm sm:text-base border border-emerald-200">
+                            ☀️ Sân trường buổi sáng • Tia sáng Mặt Trời song song
+                        </span>
+                        <button id="btn-z2-translate" onclick="toggleZone2Merge()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border border-amber-300 transition">
+                            🔄 Mô phỏng ghép đỉnh bóng
+                        </button>
+                    </div>
+                    <div class="relative w-full rounded-2xl border border-slate-200 overflow-hidden bg-sky-100">
+                        <svg id="svg-zone2" viewBox="0 0 800 500" class="w-full h-auto max-h-[540px] block"></svg>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2.5 italic">
+                        * Lưu ý sư phạm: Khi thay đổi thanh trượt số liệu bên phải, hệ thống đang tạo một tình huống đo đạc mới (cây, cọc hoặc thời điểm nắng khác), bảo đảm tỉ lệ hình học chính xác tuyệt đối.
+                    </p>
+                </div>
+
+                <!-- Cột điều khiển, Step Vision & Lời giải -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Thanh điều chỉnh số liệu -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🎛️ Điều chỉnh số liệu đo đạc</h3>
+                            <button onclick="resetZone2()" class="text-sm font-bold text-blue-600 hover:underline">Mặc định</button>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-base font-bold mb-1">
+                                <span class="text-blue-700">Chiều cao cọc (DE):</span>
+                                <span id="val-z2-pole" class="text-blue-800">1,5 m</span>
+                            </div>
+                            <input id="inp-z2-pole" type="range" min="1" max="2" step="0.1" value="1.5" oninput="updateZone2Params()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-base font-bold mb-1">
+                                <span class="text-teal-700">Chiều dài bóng cọc (DF):</span>
+                                <span id="val-z2-pshadow" class="text-teal-800">2 m</span>
+                            </div>
+                            <input id="inp-z2-pshadow" type="range" min="1" max="3" step="0.1" value="2" oninput="updateZone2Params()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-base font-bold mb-1">
+                                <span class="text-amber-700">Chiều dài bóng cây (AC):</span>
+                                <span id="val-z2-tshadow" class="text-amber-800">8 m</span>
+                            </div>
+                            <input id="inp-z2-tshadow" type="range" min="4" max="12" step="0.5" value="8" oninput="updateZone2Params()">
+                        </div>
+                    </div>
+
+                    <!-- Step Vision -->
+                    <div id="z2-step-box" class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm space-y-3"></div>
+
+                    <!-- Lập luận & Công thức toán học -->
+                    <div id="z2-formula-box" class="bg-emerald-50/70 rounded-3xl p-5 border-2 border-emerald-200 shadow-sm space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. KHU VỰC 3 – CHINH PHỤC CHIỀU CAO                               -->
+        <!-- ================================================================= -->
+        <section id="view-zone3" class="hidden anim-enter space-y-5">
+            <!-- Header khu vực -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full">Khu vực 3 • Ứng dụng thực tiễn 2</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 mt-1">CHINH PHỤC CHIỀU CAO TÒA NHÀ</h2>
+                    <p class="text-base sm:text-lg font-semibold text-amber-800 mt-0.5">
+                        ❓ “Có thể xác định chiều cao của tòa nhà ba tầng mà không cần lên mái nhà không?”
+                    </p>
+                </div>
+                <button id="btn-lens-zone3" onclick="toggleMathLens('zone3')" class="px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-md transition flex items-center gap-2.5 border-2">
+                    <span class="text-2xl">🔍</span>
+                    <span id="label-lens-zone3">Bật Ống kính Toán học (Math Lens)</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Cột hình minh họa SVG -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-amber-200 p-4 sm:p-5 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 font-bold text-sm sm:text-base border border-amber-200">
+                            🏫 Đường ngắm thẳng qua mắt A, đỉnh cọc B và đỉnh tòa nhà D
+                        </span>
+                    </div>
+                    <div class="relative w-full rounded-2xl border border-slate-200 overflow-hidden bg-sky-100">
+                        <svg id="svg-zone3" viewBox="0 0 800 500" class="w-full h-auto max-h-[540px] block"></svg>
+                    </div>
+                    <div class="mt-3 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 font-bold text-sm sm:text-base flex items-center gap-2">
+                        <span>⚠️ Lưu ý quan trọng:</span>
+                        <span>Không được quên cộng thêm độ cao mắt người quan sát (AO = EQ) vào kết quả cuối cùng!</span>
+                    </div>
+                </div>
+
+                <!-- Cột điều khiển, Step Vision & Lời giải -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🎛️ Điều chỉnh thông số đo</h3>
+                            <button onclick="resetZone3()" class="text-sm font-bold text-blue-600 hover:underline">Mặc định</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>Độ cao mắt (h = AO):</span>
+                                    <span id="val-z3-eye" class="text-blue-700">1,5 m</span>
+                                </div>
+                                <input id="inp-z3-eye" type="range" min="1.2" max="1.8" step="0.1" value="1.5" oninput="updateZone3Params()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>Chiều cao cọc (p = BP):</span>
+                                    <span id="val-z3-pole" class="text-teal-700">3,1 m</span>
+                                </div>
+                                <input id="inp-z3-pole" type="range" min="2.0" max="4.5" step="0.1" value="3.1" oninput="updateZone3Params()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>Từ người đến cọc (d):</span>
+                                    <span id="val-z3-d" class="text-amber-700">2 m</span>
+                                </div>
+                                <input id="inp-z3-d" type="range" min="1.5" max="4" step="0.5" value="2" oninput="updateZone3Params()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>Từ người đến nhà (L):</span>
+                                    <span id="val-z3-L" class="text-indigo-700">10 m</span>
+                                </div>
+                                <input id="inp-z3-L" type="range" min="6" max="18" step="1" value="10" oninput="updateZone3Params()">
+                            </div>
+                        </div>
+                        <div id="z3-warning" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-lg"></div>
+                    </div>
+
+                    <!-- Step Vision -->
+                    <div id="z3-step-box" class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-3"></div>
+
+                    <!-- Công thức & Lời giải -->
+                    <div id="z3-formula-box" class="bg-amber-50/70 rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. KHU VỰC 4 – KHOẢNG CÁCH BÊN KIA SÔNG                           -->
+        <!-- ================================================================= -->
+        <section id="view-zone4" class="hidden anim-enter space-y-5">
+            <!-- Header khu vực -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-teal-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">Khu vực 4 • Ứng dụng thực tiễn 3 (Góc nhìn từ trên cao)</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 mt-1">ĐO CHIỀU RỘNG DÒNG SÔNG</h2>
+                    <p class="text-base sm:text-lg font-semibold text-teal-800 mt-0.5">
+                        ❓ “Không có thuyền và không thể sang bờ bên kia, làm thế nào để xác định chiều rộng dòng sông?”
+                    </p>
+                </div>
+                <button id="btn-lens-zone4" onclick="toggleMathLens('zone4')" class="px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-md transition flex items-center gap-2.5 border-2">
+                    <span class="text-2xl">🔍</span>
+                    <span id="label-lens-zone4">Bật Ống kính Toán học (Math Lens)</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Cột bản đồ 2.5D nhìn từ trên cao + SVG hình học -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-teal-200 p-4 sm:p-5 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 font-bold text-sm sm:text-base border border-teal-200">
+                            🌊 Góc nhìn từ trên cao • Toàn bộ điểm đo B, C, D, E đều ở bờ gần an toàn
+                        </span>
+                    </div>
+                    <div class="relative w-full rounded-2xl border border-slate-200 overflow-hidden bg-emerald-100">
+                        <svg id="svg-zone4" viewBox="0 0 800 520" class="w-full h-auto max-h-[550px] block"></svg>
+                    </div>
+                    <div class="mt-3 p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 font-semibold text-sm flex items-start gap-2">
+                        <span>🛡️</span>
+                        <span>Đây là mô hình minh họa toán học. Học sinh không tự ý tiếp cận bờ sông, ao hồ hoặc khu vực nguy hiểm để thực hành đo đạc thực tế.</span>
+                    </div>
+                </div>
+
+                <!-- Cột điều khiển, Step Vision & Giải phương trình từng bước -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🎛️ Điều chỉnh số liệu đo trên bờ</h3>
+                            <button onclick="resetZone4()" class="text-sm font-bold text-blue-600 hover:underline">Mặc định</button>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-base font-bold mb-1">
+                                <span class="text-blue-700">Khoảng cách lùi trên bờ (BD):</span>
+                                <span id="val-z4-bd" class="text-blue-800">12 m</span>
+                            </div>
+                            <input id="inp-z4-bd" type="range" min="6" max="20" step="1" value="12" oninput="updateZone4Params()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-base font-bold mb-1">
+                                <span class="text-amber-700">Đoạn vuông góc gần bờ (BC):</span>
+                                <span id="val-z4-bc" class="text-amber-800">8 m</span>
+                            </div>
+                            <input id="inp-z4-bc" type="range" min="4" max="15" step="1" value="8" oninput="updateZone4Params()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-base font-bold mb-1">
+                                <span class="text-teal-700">Đoạn vuông góc phía sau (DE):</span>
+                                <span id="val-z4-de" class="text-teal-800">20 m</span>
+                            </div>
+                            <input id="inp-z4-de" type="range" min="10" max="32" step="1" value="20" oninput="updateZone4Params()">
+                        </div>
+                        <div id="z4-warning" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-lg"></div>
+                    </div>
+
+                    <!-- Step Vision -->
+                    <div id="z4-step-box" class="bg-white rounded-3xl p-5 border-2 border-teal-200 shadow-sm space-y-3"></div>
+
+                    <!-- Giải phương trình từng bước -->
+                    <div id="z4-formula-box" class="bg-teal-50/70 rounded-3xl p-5 border-2 border-teal-200 shadow-sm space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. HƯỚNG DẪN SỬ DỤNG & GIÁ TRỊ SƯ PHẠM                            -->
+        <!-- ================================================================= -->
+        <section id="view-guide" class="hidden anim-enter space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-blue-200 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Tài liệu hướng dẫn sư phạm</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">HƯỚNG DẪN SỬ DỤNG HỌC LIỆU SỐ THALES LIFE 8</h2>
+                    <p class="text-base sm:text-lg text-slate-600 mt-1">
+                        Phục vụ dạy và học Toán 8 (Chương trình GDPT 2018 – Sách giáo khoa <em>Kết nối tri thức với cuộc sống</em>, Chương IV, Bài 15: Định lí Thalès trong tam giác).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dành cho Giáo viên -->
+                    <div class="p-5 rounded-2xl bg-blue-50/80 border border-blue-200 space-y-3">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-blue-800 flex items-center gap-2">
+                            <span>👩‍🏫 Dành cho Giáo viên</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-base sm:text-lg text-slate-800 list-disc pl-5">
+                            <li><strong>Khu vực 1 (Giải mã Thalès):</strong> Trình chiếu từng bước để dẫn dắt học sinh phát hiện định lí Thalès thuận, định lí đảo và hệ quả thông qua thao tác kéo điểm trực quan.</li>
+                            <li><strong>Khu vực 2, 3, 4 (Tình huống thực tiễn):</strong> Mở bối cảnh thực tế trước, đặt câu hỏi gợi mở, sau đó bật <strong>Ống kính Toán học (Math Lens)</strong> để chuyển hóa cảnh vật sang sơ đồ hình học.</li>
+                            <li><strong>Chủ động nhịp độ lớp học:</strong> Sử dụng thanh công cụ <em>Step Vision</em> để dừng lại ở mỗi bước lập tỉ lệ thức, thay đổi số liệu trên thanh trượt và yêu cầu học sinh dự đoán kết quả trước khi công bố.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dành cho Học sinh -->
+                    <div class="p-5 rounded-2xl bg-teal-50/80 border border-teal-200 space-y-3">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-teal-800 flex items-center gap-2">
+                            <span>🎒 Dành cho Học sinh</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-base sm:text-lg text-slate-800 list-disc pl-5">
+                            <li>Chủ động di chuyển thanh trượt hoặc kéo điểm trên hình để quan sát sự thay đổi đồng bộ của hình vẽ và các tỉ số.</li>
+                            <li>Nhấn vào từng đoạn thẳng trên hình vẽ hoặc trong công thức (tính năng <strong>Color Link</strong>) để nhận diện rõ các cặp đoạn thẳng tương ứng tỉ lệ.</li>
+                            <li>Bật/tắt <strong>Math Lens</strong> nhiều lần để hiểu cách mô hình hóa một bài toán đo đạc thực tế thành tam giác có đường thẳng song song.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Ba tính năng sáng tạo cốt lõi & Năng lực phát triển -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="font-extrabold text-lg text-amber-800">🔍 1. Math Lens (Ống kính Toán học)</div>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1">Chuyển đổi mượt mà giữa cảnh thực tế 2.5D và lớp sơ đồ hình học SVG chồng khớp chính xác tọa độ.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <div class="font-extrabold text-lg text-emerald-800">👣 2. Step Vision (Trình diễn từng bước)</div>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1">Tách nhỏ quá trình tư duy thành từng bước trực quan, hỗ trợ trình chiếu tự động hoặc điều khiển thủ công.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                        <div class="font-extrabold text-lg text-sky-800">🎨 3. Color Link (Liên kết màu sắc)</div>
+                        <p class="text-sm sm:text-base text-slate-700 mt-1">Đồng bộ màu sắc và hiệu ứng phát sáng hai chiều giữa đoạn thẳng trên hình vẽ và phân số trong công thức.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">🎯 Các năng lực toán học cốt lõi được phát triển (GDPT 2018):</h4>
+                    <div class="flex flex-wrap gap-2.5 text-sm sm:text-base font-bold">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-blue-100 text-blue-800">Tư duy và lập luận toán học</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-teal-100 text-teal-800">Mô hình hóa toán học</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">Giải quyết vấn đề toán học</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-800">Giao tiếp toán học</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-indigo-100 text-indigo-800">Sử dụng công cụ và phương tiện học toán</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-3">
+                        ⌨️ Phím tắt điều hướng nhanh: Mũi tên Trái/Phải (<kbd class="px-1.5 py-0.5 bg-white border rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded">→</kbd>) để chuyển bước trình diễn; phím <kbd class="px-1.5 py-0.5 bg-white border rounded">M</kbd> để bật/tắt Ống kính Toán học.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chân trang -->
+    <footer class="bg-white/85 border-t border-sky-200 py-3 px-4 text-center text-xs sm:text-sm text-slate-600">
+        <strong>THALES LIFE 8</strong> – Đo Những Điều Không Thể Chạm Tới • Học liệu số Toán 8 (Chương IV – Định lí Thalès)
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- HỆ THỐNG LẬP TRÌNH JAVASCRIPT HÌNH HỌC ĐỘNG & TƯƠNG TÁC                -->
+    <!-- ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. QUẢN LÝ TRẠNG THÁI TOÀN CỤC & ĐIỀU HƯỚNG
+         * ------------------------------------------------------------------- */
+        const ZONES = ['home', 'zone1', 'zone2', 'zone3', 'zone4', 'guide'];
+        let currentZone = 'home';
+
+        // Bộ đếm thời gian Step Vision (bảo đảm chỉ 1 timer chạy tại một thời điểm)
+        let autoPlayTimer = null;
+        let autoPlaySpeedMs = 2400;
+
+        // Trạng thái Color Link đang chọn
+        let activeHighlightKey = null;
+
+        // Định dạng số thập phân theo chuẩn tiếng Việt (dấu phẩy)
+        function fmtVN(num, maxDec = 2) {
+            if (!Number.isFinite(num)) return '0';
+            const rounded = Math.round(num * Math.pow(10, maxDec)) / Math.pow(10, maxDec);
+            return rounded.toString().replace('.', ',');
+        }
+
+        // Helper tạo phân số HTML chuẩn toán học
+        function fracHTML(numHTML, denHTML) {
+            return `<span class="frac"><span class="num">${numHTML}</span><span class="den">${denHTML}</span></span>`;
+        }
+
+        // Helper bọc đoạn thẳng có Color Link
+        function clSeg(key, colorClass, text) {
+            const activeCls = activeHighlightKey === key ? 'cl-active' : '';
+            return `<span class="cl-item ${colorClass} ${activeCls}" data-cl="${key}" onmouseenter="highlightSeg('${key}')" onmouseleave="clearHighlightSeg()" onclick="toggleHighlightSeg('${key}')">${text}</span>`;
+        }
+
+        function highlightSeg(key) {
+            activeHighlightKey = key;
+            document.querySelectorAll(`[data-cl]`).forEach(el => {
+                el.classList.toggle('cl-active', el.getAttribute('data-cl') === key);
+            });
+            document.querySelectorAll(`[data-svg-seg]`).forEach(el => {
+                el.classList.toggle('svg-seg-highlighted', el.getAttribute('data-svg-seg') === key);
+            });
+        }
+
+        function clearHighlightSeg() {
+            activeHighlightKey = null;
+            document.querySelectorAll(`[data-cl]`).forEach(el => el.classList.remove('cl-active'));
+            document.querySelectorAll(`[data-svg-seg]`).forEach(el => el.classList.remove('svg-seg-highlighted'));
+        }
+
+        function toggleHighlightSeg(key) {
+            if (activeHighlightKey === key) {
+                clearHighlightSeg();
+            } else {
+                highlightSeg(key);
+            }
+        }
+
+        // Dừng mọi bộ đếm Step Vision khi chuyển khu vực
+        function stopAutoPlay() {
+            if (autoPlayTimer !== null) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+            state.z1.playing = false;
+            state.z2.playing = false;
+            state.z3.playing = false;
+            state.z4.playing = false;
+        }
+
+        function navigateTo(zoneId) {
+            stopAutoPlay();
+            clearHighlightSeg();
+            currentZone = zoneId;
+
+            ZONES.forEach(z => {
+                const sec = document.getElementById(`view-${z}`);
+                if (sec) sec.classList.toggle('hidden', z !== zoneId);
+            });
+
+            // Cập nhật trạng thái nút mục lục
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                const isActive = btn.getAttribute('data-nav') === zoneId;
+                btn.className = isActive
+                    ? 'nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-extrabold transition whitespace-nowrap bg-blue-600 text-white shadow'
+                    : 'nav-pill px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition whitespace-nowrap text-slate-700 hover:bg-sky-100';
+            });
+
+            // Render khu vực tương ứng
+            if (zoneId === 'zone1') renderZone1();
+            if (zoneId === 'zone2') renderZone2();
+            if (zoneId === 'zone3') renderZone3();
+            if (zoneId === 'zone4') renderZone4();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevZone() {
+            const idx = ZONES.indexOf(currentZone);
+            const prevIdx = (idx - 1 + ZONES.length) % ZONES.length;
+            navigateTo(ZONES[prevIdx]);
+        }
+
+        function nextZone() {
+            const idx = ZONES.indexOf(currentZone);
+            const nextIdx = (idx + 1) % ZONES.length;
+            navigateTo(ZONES[nextIdx]);
+        }
+
+        function resetCurrentZone() {
+            stopAutoPlay();
+            if (currentZone === 'zone1') resetZone1();
+            else if (currentZone === 'zone2') resetZone2();
+            else if (currentZone === 'zone3') resetZone3();
+            else if (currentZone === 'zone4') resetZone4();
+            else navigateTo('home');
+        }
+
+        /* -------------------------------------------------------------------
+         * 2. NHẠC NỀN KHÔNG LỜI (WEB AUDIO API - TẮT MẶC ĐỊNH, KHÔNG GIỌNG ĐỌC)
+         * ------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicLoopTimer = null;
+        let masterGain = null;
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopBackgroundMusic();
+            } else {
+                startBackgroundMusic();
+            }
+        }
+
+        function startBackgroundMusic() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                    masterGain = audioCtx.createGain();
+                    const volVal = document.getElementById('music-vol').value / 100;
+                    masterGain.gain.setValueAtTime(volVal * 0.14, audioCtx.currentTime);
+                    masterGain.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // Dừng luồng cũ nếu có để tránh chồng âm
+                if (musicLoopTimer) clearInterval(musicLoopTimer);
+
+                // Giai điệu ngũ cung nhẹ nhàng, thư giãn khám phá khoa học (C5, D5, E5, G5, A5, G5, E5, D5)
+                const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
+                let step = 0;
+
+                const playNote = () => {
+                    if (!isMusicPlaying || !audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+                    noteGain.gain.setValueAtTime(0.001, now);
+                    noteGain.gain.exponentialRampToValueAtTime(0.25, now + 0.15);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+
+                    osc.connect(noteGain);
+                    noteGain.connect(masterGain);
+                    osc.start(now);
+                    osc.stop(now + 1.4);
+                    step++;
+                };
+
+                isMusicPlaying = true;
+                playNote();
+                musicLoopTimer = setInterval(playNote, 1100);
+
+                document.getElementById('music-icon').textContent = '🎵';
+                document.getElementById('music-label').textContent = 'Nhạc: Bật';
+            } catch (e) {
+                // Trình duyệt không hỗ trợ âm thanh -> ứng dụng vẫn hoạt động bình thường
+                isMusicPlaying = false;
+            }
+        }
+
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            if (musicLoopTimer) {
+                clearInterval(musicLoopTimer);
+                musicLoopTimer = null;
+            }
+            document.getElementById('music-icon').textContent = '🔇';
+            document.getElementById('music-label').textContent = 'Nhạc: Tắt';
+        }
+
+        function changeMusicVolume(val) {
+            if (masterGain && audioCtx) {
+                masterGain.gain.setValueAtTime((val / 100) * 0.14, audioCtx.currentTime);
+            }
+        }
+
+        // Chế độ giảm chuyển động & Toàn màn hình
+        function toggleReduceMotion() {
+            const reduced = document.body.classList.toggle('reduce-motion');
+            document.getElementById('motion-label').textContent = reduced ? 'Hiệu ứng: Tắt' : 'Hiệu ứng: Bật';
+        }
+
+        function toggleFullScreen() {
+            const docEl = document.documentElement;
+            if (!document.fullscreenElement && !document.body.classList.contains('expanded-stage')) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(() => {
+                        // Fallback mở rộng trong trang khi chạy trong iframe hạn chế quyền
+                        document.body.classList.add('expanded-stage');
+                        document.getElementById('btn-exit-expanded').classList.remove('hidden');
+                    });
+                } else {
+                    document.body.classList.add('expanded-stage');
+                    document.getElementById('btn-exit-expanded').classList.remove('hidden');
+                }
+            } else {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                document.body.classList.remove('expanded-stage');
+                document.getElementById('btn-exit-expanded').classList.add('hidden');
+            }
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. TRẠNG THÁI DỮ LIỆU CỦA 4 KHU VỰC TOÁN HỌC
+         * ------------------------------------------------------------------- */
+        const state = {
+            z1: {
+                tab: 'thuan', // 'thuan' | 'dao' | 'hequa'
+                // Tham số chuẩn xác: AB = 12, AC = 15, BC = 18
+                AB: 12,
+                AC: 15,
+                BC: 18,
+                // Thuận: AD = 4 => t = 4/12 = 1/3
+                tThuan: 4 / 12,
+                stepThuan: 6,
+                // Đảo: mặc định trạng thái 1 (chưa bằng nhau: t = 6/12 = 0.5, s = 10/15 = 2/3)
+                tDao: 6 / 12,
+                sDao: 10 / 15,
+                stepDao: 4,
+                // Hệ quả: AD = 4 => t = 4/12 = 1/3
+                tHeQua: 4 / 12,
+                separated: false, // Tách nhẹ hai tam giác để đối chiếu cạnh tương ứng
+                stepHeQua: 5,
+                playing: false
+            },
+            z2: {
+                lens: false,
+                merged: false,
+                poleH: 1.5,     // Chiều cao cọc DE (m)
+                poleS: 2.0,     // Chiều dài bóng cọc DF (m)
+                treeS: 8.0,     // Chiều dài bóng cây AC (m)
+                step: 8,
+                maxSteps: 8,
+                playing: false
+            },
+            z3: {
+                lens: false,
+                eyeH: 1.5,      // AO (m)
+                poleH: 3.1,     // BP (m)
+                distPole: 2.0,  // OP = AC (m)
+                distBldg: 10.0, // OQ = AE (m)
+                step: 9,
+                maxSteps: 9,
+                playing: false
+            },
+            z4: {
+                lens: false,
+                bd: 12,         // BD (m)
+                bc: 8,          // BC (m)
+                de: 20,         // DE (m)
+                step: 10,
+                maxSteps: 10,
+                playing: false
+            }
+        };
+
+        /* -------------------------------------------------------------------
+         * 4. HÀM DÙNG CHUNG CHO STEP VISION (TRÌNH DIỄN TỪNG BƯỚC)
+         * ------------------------------------------------------------------- */
+        function renderStepVisionWidget(containerId, zoneKey, currentStep, maxSteps, stepDesc, isPlaying) {
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            const pct = Math.round((currentStep / maxSteps) * 100);
+            box.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-extrabold uppercase tracking-wider text-teal-700">👣 Step Vision • Bước ${currentStep} / ${maxSteps}</span>
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+                        <span>Tốc độ:</span>
+                        <select onchange="autoPlaySpeedMs = Number(this.value)" class="bg-slate-100 border border-slate-300 rounded-lg px-1.5 py-0.5 font-bold">
+                            <option value="3200" ${autoPlaySpeedMs === 3200 ? 'selected' : ''}>Chậm</option>
+                            <option value="2400" ${autoPlaySpeedMs === 2400 ? 'selected' : ''}>Vừa</option>
+                            <option value="1400" ${autoPlaySpeedMs === 1400 ? 'selected' : ''}>Nhanh</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Thanh tiến trình -->
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-600 to-teal-500 transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+                <!-- Giải thích bước hiện tại -->
+                <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-slate-800 font-semibold text-base leading-snug">
+                    ${stepDesc}
+                </div>
+                <!-- Các nút điều khiển bước -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="stepAction('${zoneKey}', 'start')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">
+                        ⏮ Bắt đầu
+                    </button>
+                    <button onclick="stepAction('${zoneKey}', 'prev')" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-sm">
+                        ◀ Bước trước
+                    </button>
+                    <button onclick="stepAction('${zoneKey}', 'next')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm">
+                        Bước tiếp theo ▶
+                    </button>
+                    <button onclick="stepAction('${zoneKey}', 'togglePlay')" class="px-3.5 py-2 rounded-xl ${isPlaying ? 'bg-amber-500 text-white' : 'bg-teal-600 text-white'} font-bold text-sm shadow-sm">
+                        ${isPlaying ? '⏸ Tạm dừng' : '▶ Tự động trình diễn'}
+                    </button>
+                    <button onclick="stepAction('${zoneKey}', 'reset')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm">
+                        ↺ Làm lại
+                    </button>
+                </div>
+            `;
+        }
+
+        function stepAction(zoneKey, action) {
+            if (zoneKey === 'z1') {
+                const tab = state.z1.tab;
+                const stepProp = tab === 'thuan' ? 'stepThuan' : (tab === 'dao' ? 'stepDao' : 'stepHeQua');
+                const maxS = tab === 'thuan' ? 6 : (tab === 'dao' ? 4 : 5);
+
+                if (action === 'start') { stopAutoPlay(); state.z1[stepProp] = 1; }
+                else if (action === 'prev') { stopAutoPlay(); state.z1[stepProp] = Math.max(1, state.z1[stepProp] - 1); }
+                else if (action === 'next') { stopAutoPlay(); state.z1[stepProp] = Math.min(maxS, state.z1[stepProp] + 1); }
+                else if (action === 'reset') { resetZone1(); return; }
+                else if (action === 'togglePlay') {
+                    if (state.z1.playing) { stopAutoPlay(); }
+                    else {
+                        stopAutoPlay();
+                        if (state.z1[stepProp] >= maxS) state.z1[stepProp] = 1;
+                        state.z1.playing = true;
+                        autoPlayTimer = setInterval(() => {
+                            if (state.z1[stepProp] < maxS) {
+                                state.z1[stepProp]++;
+                                renderZone1();
+                            } else {
+                                stopAutoPlay();
+                                renderZone1();
+                            }
+                        }, autoPlaySpeedMs);
+                    }
+                }
+                renderZone1();
+            } else {
+                const zObj = state[zoneKey];
+                const renderFn = zoneKey === 'z2' ? renderZone2 : (zoneKey === 'z3' ? renderZone3 : renderZone4);
+                const resetFn = zoneKey === 'z2' ? resetZone2 : (zoneKey === 'z3' ? resetZone3 : resetZone4);
+
+                if (action === 'start') { stopAutoPlay(); zObj.step = 1; }
+                else if (action === 'prev') { stopAutoPlay(); zObj.step = Math.max(1, zObj.step - 1); }
+                else if (action === 'next') { stopAutoPlay(); zObj.step = Math.min(zObj.maxSteps, zObj.step + 1); }
+                else if (action === 'reset') { resetFn(); return; }
+                else if (action === 'togglePlay') {
+                    if (zObj.playing) { stopAutoPlay(); }
+                    else {
+                        stopAutoPlay();
+                        if (zObj.step >= zObj.maxSteps) zObj.step = 1;
+                        zObj.playing = true;
+                        autoPlayTimer = setInterval(() => {
+                            if (zObj.step < zObj.maxSteps) {
+                                zObj.step++;
+                                renderFn();
+                            } else {
+                                stopAutoPlay();
+                                renderFn();
+                            }
+                        }, autoPlaySpeedMs);
+                    }
+                }
+                renderFn();
+            }
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. KHU VỰC 1 – GIẢI MÃ THALÈS (THUẬN, ĐẢO, HỆ QUẢ)
+         * Dựng tam giác ABC chuẩn xác theo đúng 3 cạnh AB=12, AC=15, BC=18
+         * ------------------------------------------------------------------- */
+        // Tính tọa độ 3 đỉnh A, B, C chuẩn theo tỉ lệ cạnh AB=12, AC=15, BC=18
+        function getTriangleABC() {
+            // Đặt B = (130, 430), C = (630, 430) => chiều dài BC = 500px tương ứng 18 cm => tỉ lệ k = 500 / 18 px/cm
+            const scale = 500 / 18;
+            const Bx = 130, By = 430;
+            const Cx = 630, Cy = 430;
+            const c = 12 * scale; // AB
+            const b = 15 * scale; // AC
+            const a = 18 * scale; // BC
+            // Định lí cosin tìm tọa độ A: xA = Bx + (a^2 + c^2 - b^2) / (2a)
+            const dx = (a * a + c * c - b * b) / (2 * a);
+            const dy = Math.sqrt(Math.max(0, c * c - dx * dx));
+            const Ax = Bx + dx;
+            const Ay = By - dy;
+            return { A: { x: Ax, y: Ay }, B: { x: Bx, y: By }, C: { x: Cx, y: Cy } };
+        }
+
+        function switchZone1Tab(tab) {
+            stopAutoPlay();
+            clearHighlightSeg();
+            state.z1.tab = tab;
+            ['thuan', 'dao', 'hequa'].forEach(t => {
+                const btn = document.getElementById(`z1-tab-${t}`);
+                btn.className = t === tab
+                    ? 'px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg transition bg-blue-600 text-white shadow'
+                    : 'px-4 py-2.5 rounded-xl font-bold text-base sm:text-lg transition text-slate-700 hover:bg-white';
+            });
+            renderZone1();
+        }
+
+        function resetZone1() {
+            stopAutoPlay();
+            clearHighlightSeg();
+            state.z1.tThuan = 4 / 12;
+            state.z1.stepThuan = 6;
+            state.z1.tDao = 6 / 12;
+            state.z1.sDao = 10 / 15;
+            state.z1.stepDao = 4;
+            state.z1.tHeQua = 4 / 12;
+            state.z1.separated = false;
+            state.z1.stepHeQua = 5;
+            renderZone1();
+        }
+
+        function makeRatiosEqualDao() {
+            // Đưa s về đúng giá trị t (ví dụ t = 8/12 = 2/3 => s = 2/3 => AE = 10 cm)
+            state.z1.tDao = 8 / 12;
+            state.z1.sDao = 8 / 12;
+            state.z1.stepDao = 4;
+            renderZone1();
+        }
+
+        function renderZone1() {
+            const tab = state.z1.tab;
+            const { A, B, C } = getTriangleABC();
+            const svg = document.getElementById('svg-zone1');
+            const stmtTitle = document.getElementById('z1-statement-title');
+            const stmtText = document.getElementById('z1-statement-text');
+            const ctrlBox = document.getElementById('z1-controls-box');
+            const formulaBox = document.getElementById('z1-formula-box');
+            const liveTable = document.getElementById('z1-live-table');
+
+            // ---------------------------------------------------------------
+            // TAB 1: ĐỊNH LÍ THALÈS THUẬN
+            // ---------------------------------------------------------------
+            if (tab === 'thuan') {
+                const t = state.z1.tThuan;
+                const step = state.z1.stepThuan;
+                const D = { x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) };
+                const E = { x: A.x + t * (C.x - A.x), y: A.y + t * (C.y - A.y) };
+
+                const AD = 12 * t;
+                const DB = 12 - AD;
+                const AE = 15 * t;
+                const EC = 15 - AE;
+
+                stmtTitle.textContent = 'Phát biểu Định lí Thalès thuận';
+                stmtText.textContent = '“Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.”';
+
+                // Điều khiển thanh trượt D
+                ctrlBox.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-lg text-slate-900">🎛️ Thay đổi vị trí điểm D trên AB</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm">t = ${fmtVN(t, 2)}</span>
+                    </div>
+                    <input type="range" min="2" max="10" step="0.5" value="${AD.toFixed(1)}" oninput="state.z1.tThuan = Number(this.value)/12; state.z1.stepThuan = 6; renderZone1();">
+                    <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-500">
+                        <span>AD = ${fmtVN(AD)} cm</span>
+                        <span>AB = 12 cm • AC = 15 cm</span>
+                        <span>AE = ${fmtVN(AE)} cm</span>
+                    </div>
+                `;
+
+                const stepsThuan = [
+                    'Bước 1: Xét tam giác ABC có các cạnh AB = 12 cm, AC = 15 cm.',
+                    'Bước 2: Lấy điểm D trên cạnh AB và điểm E trên cạnh AC, vẽ đường thẳng DE.',
+                    'Bước 3: Xác định điều kiện giả thiết: đường thẳng DE song song với cạnh BC (DE ∥ BC).',
+                    'Bước 4: Tô màu các cặp đoạn thẳng tương ứng trên hai cạnh AB (màu cam) và AC (màu xanh lá).',
+                    'Bước 5: Thiết lập ba tỉ lệ thức của định lí Thalès thuận.',
+                    'Bước 6: Thay đổi vị trí D trên AB — điểm E tự động di chuyển giữ DE ∥ BC và các tỉ số luôn bằng nhau!'
+                ];
+                renderStepVisionWidget('z1-step-box', 'z1', step, 6, stepsThuan[step - 1], state.z1.playing);
+
+                // Hiển thị tỉ lệ thức
+                if (step >= 5) {
+                    formulaBox.innerHTML = `
+                        <div class="font-extrabold text-lg text-amber-900">📐 Các tỉ lệ thức (Giả thiết: DE ∥ BC)</div>
+                        <div class="grid grid-cols-1 gap-2.5 text-lg sm:text-xl">
+                            <div class="p-3 rounded-2xl bg-white border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    ${fracHTML(clSeg('AD', 'cl-orange', 'AD'), clSeg('AB', 'cl-orange', 'AB'))} = 
+                                    ${fracHTML(clSeg('AE', 'cl-green', 'AE'), clSeg('AC', 'cl-green', 'AC'))}
+                                </div>
+                                <div class="text-base sm:text-lg font-extrabold text-blue-700">
+                                    ${fracHTML(fmtVN(AD), '12')} = ${fracHTML(fmtVN(AE), '15')} = ${fmtVN(t, 3)}
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    ${fracHTML(clSeg('AD', 'cl-orange', 'AD'), clSeg('DB', 'cl-orange', 'DB'))} = 
+                                    ${fracHTML(clSeg('AE', 'cl-green', 'AE'), clSeg('EC', 'cl-green', 'EC'))}
+                                </div>
+                                <div class="text-base sm:text-lg font-extrabold text-teal-700">
+                                    ${fracHTML(fmtVN(AD), fmtVN(DB))} = ${fracHTML(fmtVN(AE), fmtVN(EC))} = ${fmtVN(AD / DB, 3)}
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    ${fracHTML(clSeg('DB', 'cl-orange', 'DB'), clSeg('AB', 'cl-orange', 'AB'))} = 
+                                    ${fracHTML(clSeg('EC', 'cl-green', 'EC'), clSeg('AC', 'cl-green', 'AC'))}
+                                </div>
+                                <div class="text-base sm:text-lg font-extrabold text-emerald-700">
+                                    ${fracHTML(fmtVN(DB), '12')} = ${fracHTML(fmtVN(EC), '15')} = ${fmtVN(DB / 12, 3)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    formulaBox.innerHTML = `<div class="text-base font-bold text-amber-800">👉 Nhấn <strong>Bước tiếp theo</strong> đến Bước 5 để hiển thị các tỉ lệ thức.</div>`;
+                }
+
+                // Bảng số liệu trực tiếp
+                liveTable.innerHTML = `
+                    <div class="p-2 rounded-xl bg-amber-50 border border-amber-200"><div class="text-xs font-bold text-amber-700">AD / AB</div><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmtVN(AD)} / 12 = ${fmtVN(t, 2)}</div></div>
+                    <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-xs font-bold text-emerald-700">AE / AC</div><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmtVN(AE)} / 15 = ${fmtVN(t, 2)}</div></div>
+                    <div class="p-2 rounded-xl bg-amber-50 border border-amber-200"><div class="text-xs font-bold text-amber-700">AD / DB</div><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmtVN(AD)} / ${fmtVN(DB)} = ${fmtVN(AD/DB, 2)}</div></div>
+                    <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-xs font-bold text-emerald-700">AE / EC</div><div class="text-base sm:text-lg font-extrabold text-slate-900">${fmtVN(AE)} / ${fmtVN(EC)} = ${fmtVN(AE/EC, 2)}</div></div>
+                `;
+
+                // Vẽ SVG chính xác
+                const midDE = { x: (D.x + E.x) / 2, y: (D.y + E.y) / 2 };
+                const midBC = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+                svg.innerHTML = `
+                    <!-- Nền tam giác ABC -->
+                    <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(37,99,235,0.05)"/>
+                    
+                    <!-- Cạnh AB & AC nền -->
+                    <line data-svg-seg="AB" class="svg-seg" onclick="toggleHighlightSeg('AB')" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+                    <line data-svg-seg="AC" class="svg-seg" onclick="toggleHighlightSeg('AC')" x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Cạnh BC -->
+                    <line data-svg-seg="BC" class="svg-seg" onclick="toggleHighlightSeg('BC')" x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+
+                    ${step >= 4 ? `
+                        <!-- Đoạn AD (cam) & DB (cam nhạt) -->
+                        <line data-svg-seg="AD" class="svg-seg" onclick="toggleHighlightSeg('AD')" x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round"/>
+                        <line data-svg-seg="DB" class="svg-seg" onclick="toggleHighlightSeg('DB')" x1="${D.x}" y1="${D.y}" x2="${B.x}" y2="${B.y}" stroke="#FBBF24" stroke-width="5.5" stroke-dasharray="10 5" stroke-linecap="round"/>
+                        <!-- Đoạn AE (xanh lá) & EC (xanh ngọc) -->
+                        <line data-svg-seg="AE" class="svg-seg" onclick="toggleHighlightSeg('AE')" x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}" stroke="#22C55E" stroke-width="6.5" stroke-linecap="round"/>
+                        <line data-svg-seg="EC" class="svg-seg" onclick="toggleHighlightSeg('EC')" x1="${E.x}" y1="${E.y}" x2="${C.x}" y2="${C.y}" stroke="#14B8A6" stroke-width="5.5" stroke-dasharray="10 5" stroke-linecap="round"/>
+                    ` : ''}
+
+                    ${step >= 2 ? `
+                        <!-- Đường thẳng DE -->
+                        <line data-svg-seg="DE" class="svg-seg" onclick="toggleHighlightSeg('DE')" x1="${D.x - 35}" y1="${D.y}" x2="${E.x + 35}" y2="${E.y}" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 5" opacity="0.55"/>
+                        <line data-svg-seg="DE" class="svg-seg" onclick="toggleHighlightSeg('DE')" x1="${D.x}" y1="${D.y}" x2="${E.x}" y2="${E.y}" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+                    ` : ''}
+
+                    ${step >= 3 ? `
+                        <!-- Kí hiệu mũi tên song song DE // BC -->
+                        <polyline points="${midDE.x - 8},${midDE.y - 6} ${midDE.x + 2},${midDE.y} ${midDE.x - 8},${midDE.y + 6}" fill="none" stroke="#1D4ED8" stroke-width="3"/>
+                        <polyline points="${midBC.x - 8},${midBC.y - 6} ${midBC.x + 2},${midBC.y} ${midBC.x - 8},${midBC.y + 6}" fill="none" stroke="#1D4ED8" stroke-width="3"/>
+                        <rect x="${midDE.x - 42}" y="${midDE.y - 32}" width="84" height="24" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+                        <text x="${midDE.x}" y="${midDE.y - 15}" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="800">DE ∥ BC</text>
+                    ` : ''}
+
+                    <!-- Nhãn độ dài các đoạn thẳng -->
+                    <text x="${(A.x + D.x)/2 - 18}" y="${(A.y + D.y)/2}" text-anchor="end" fill="#B45309" font-size="15" font-weight="800">${fmtVN(AD)} cm</text>
+                    <text x="${(D.x + B.x)/2 - 18}" y="${(D.y + B.y)/2}" text-anchor="end" fill="#78350F" font-size="14" font-weight="700">${fmtVN(DB)} cm</text>
+                    <text x="${(A.x + E.x)/2 + 18}" y="${(A.y + E.y)/2}" text-anchor="start" fill="#15803D" font-size="15" font-weight="800">${fmtVN(AE)} cm</text>
+                    <text x="${(E.x + C.x)/2 + 18}" y="${(E.y + C.y)/2}" text-anchor="start" fill="#0F766E" font-size="14" font-weight="700">${fmtVN(EC)} cm</text>
+
+                    <!-- Các đỉnh A, B, C -->
+                    <circle cx="${A.x}" cy="${A.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${A.x}" y="${A.y - 14}" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="800">A</text>
+
+                    <circle cx="${B.x}" cy="${B.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${B.x - 18}" y="${B.y + 8}" text-anchor="end" fill="#0F172A" font-size="20" font-weight="800">B</text>
+
+                    <circle cx="${C.x}" cy="${C.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${C.x + 18}" y="${C.y + 8}" text-anchor="start" fill="#0F172A" font-size="20" font-weight="800">C</text>
+
+                    ${step >= 2 ? `
+                        <!-- Điểm D có thể kéo trực tiếp -->
+                        <circle id="drag-D-thuan" cx="${D.x}" cy="${D.y}" r="10" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3" style="cursor: grab;"/>
+                        <text x="${D.x - 18}" y="${D.y + 5}" text-anchor="end" fill="#B45309" font-size="20" font-weight="800">D</text>
+
+                        <circle cx="${E.x}" cy="${E.y}" r="7.5" fill="#22C55E" stroke="#FFFFFF" stroke-width="2.5"/>
+                        <text x="${E.x + 18}" y="${E.y + 5}" text-anchor="start" fill="#15803D" font-size="20" font-weight="800">E</text>
+                    ` : ''}
+                `;
+
+                // Gắn sự kiện kéo trực tiếp điểm D trên SVG
+                attachDragOnSegment('drag-D-thuan', A, B, (newT) => {
+                    state.z1.tThuan = Math.max(2/12, Math.min(10/12, newT));
+                    state.z1.stepThuan = 6;
+                    renderZone1();
+                });
+            }
+
+            // ---------------------------------------------------------------
+            // TAB 2: ĐỊNH LÍ THALÈS ĐẢO
+            // ---------------------------------------------------------------
+            else if (tab === 'dao') {
+                const t = state.z1.tDao;
+                const s = state.z1.sDao;
+                const step = state.z1.stepDao;
+                const D = { x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) };
+                const E = { x: A.x + s * (C.x - A.x), y: A.y + s * (C.y - A.y) };
+
+                const AD = 12 * t;
+                const AE = 15 * s;
+                // So sánh chính xác theo tham số t và s (không dựa vào làm tròn thập phân)
+                const isParallel = Math.abs(t - s) < 1e-9;
+
+                stmtTitle.textContent = 'Phát biểu Định lí Thalès đảo';
+                stmtText.textContent = '“Nếu một đường thẳng cắt hai cạnh của một tam giác và định ra trên hai cạnh này những đoạn thẳng tương ứng tỉ lệ thì đường thẳng đó song song với cạnh còn lại của tam giác.”';
+
+                ctrlBox.innerHTML = `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between font-bold text-base mb-1">
+                                <span class="text-amber-700">Vị trí điểm D trên AB (AD = ${fmtVN(AD)} cm):</span>
+                                <span class="text-amber-800">AD/AB = ${fmtVN(t, 2)}</span>
+                            </div>
+                            <input type="range" min="2" max="10" step="0.5" value="${AD.toFixed(1)}" oninput="state.z1.tDao = Number(this.value)/12; state.z1.stepDao = 4; renderZone1();">
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold text-base mb-1">
+                                <span class="text-emerald-700">Vị trí điểm E trên AC (AE = ${fmtVN(AE)} cm):</span>
+                                <span class="text-emerald-800">AE/AC = ${fmtVN(s, 2)}</span>
+                            </div>
+                            <input type="range" min="2.5" max="12.5" step="0.5" value="${AE.toFixed(1)}" oninput="state.z1.sDao = Number(this.value)/15; state.z1.stepDao = 4; renderZone1();">
+                        </div>
+                        <button onclick="makeRatiosEqualDao()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base shadow transition">
+                            ✨ Tạo hai tỉ số bằng nhau (AD = 8 cm, AE = 10 cm)
+                        </button>
+                    </div>
+                `;
+
+                const stepsDao = [
+                    'Bước 1: Xét tam giác ABC có AB = 12 cm, AC = 15 cm.',
+                    'Bước 2: Chọn điểm D trên AB và điểm E trên AC một cách độc lập.',
+                    'Bước 3: Tính và so sánh hai tỉ số AD/AB và AE/AC.',
+                    isParallel
+                        ? 'Bước 4: Hai tỉ số bằng nhau ⇒ Theo định lí Thalès đảo, DE song song với BC!'
+                        : 'Bước 4: Hai tỉ số chưa bằng nhau ⇒ Các đoạn thẳng tương ứng chưa tỉ lệ, DE không song song với BC.'
+                ];
+                renderStepVisionWidget('z1-step-box', 'z1', step, 4, stepsDao[step - 1], state.z1.playing);
+
+                formulaBox.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-white border border-amber-200 text-lg sm:text-xl flex flex-wrap items-center justify-around gap-2">
+                        <div>${fracHTML('AD', 'AB')} = ${fracHTML(fmtVN(AD), '12')} = <strong>${fmtVN(t, 3)}</strong></div>
+                        <div class="text-2xl font-extrabold ${isParallel ? 'text-emerald-600' : 'text-rose-600'}">${isParallel ? '=' : '≠'}</div>
+                        <div>${fracHTML('AE', 'AC')} = ${fracHTML(fmtVN(AE), '15')} = <strong>${fmtVN(s, 3)}</strong></div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl ${isParallel ? 'bg-emerald-100 border-emerald-300 text-emerald-900' : 'bg-rose-100 border-rose-300 text-rose-900'} border font-extrabold text-base sm:text-lg">
+                        ${isParallel
+                            ? '✅ Các đoạn thẳng tương ứng tỉ lệ. Theo định lí Thalès đảo, DE song song với BC (DE ∥ BC).'
+                            : '⚠️ Các đoạn thẳng tương ứng chưa tỉ lệ. Đường thẳng DE không song song với BC.'}
+                    </div>
+                `;
+
+                liveTable.innerHTML = `
+                    <div class="p-2 rounded-xl bg-amber-50 border border-amber-200"><div class="text-xs font-bold text-amber-700">Đoạn AD</div><div class="text-base sm:text-lg font-extrabold">${fmtVN(AD)} cm</div></div>
+                    <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-xs font-bold text-emerald-700">Đoạn AE</div><div class="text-base sm:text-lg font-extrabold">${fmtVN(AE)} cm</div></div>
+                    <div class="p-2 rounded-xl bg-blue-50 border border-blue-200"><div class="text-xs font-bold text-blue-700">Tỉ số AD/AB</div><div class="text-base sm:text-lg font-extrabold">${fmtVN(t, 3)}</div></div>
+                    <div class="p-2 rounded-xl bg-teal-50 border border-teal-200"><div class="text-xs font-bold text-teal-700">Tỉ số AE/AC</div><div class="text-base sm:text-lg font-extrabold">${fmtVN(s, 3)}</div></div>
+                `;
+
+                const midDE = { x: (D.x + E.x) / 2, y: (D.y + E.y) / 2 };
+                const midBC = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+
+                svg.innerHTML = `
+                    <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(20,184,166,0.05)"/>
+                    <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#94A3B8" stroke-width="4.5"/>
+                    <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#94A3B8" stroke-width="4.5"/>
+                    <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#2563EB" stroke-width="5"/>
+
+                    <line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#F59E0B" stroke-width="6"/>
+                    <line x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}" stroke="#22C55E" stroke-width="6"/>
+
+                    ${step >= 2 ? `
+                        <line x1="${D.x}" y1="${D.y}" x2="${E.x}" y2="${E.y}" stroke="${isParallel ? '#16A34A' : '#E11D48'}" stroke-width="5"/>
+                    ` : ''}
+
+                    ${isParallel && step >= 4 ? `
+                        <!-- Chỉ hiển thị kí hiệu song song khi thực sự song song -->
+                        <polyline points="${midDE.x - 8},${midDE.y - 6} ${midDE.x + 2},${midDE.y} ${midDE.x - 8},${midDE.y + 6}" fill="none" stroke="#15803D" stroke-width="3"/>
+                        <polyline points="${midBC.x - 8},${midBC.y - 6} ${midBC.x + 2},${midBC.y} ${midBC.x - 8},${midBC.y + 6}" fill="none" stroke="#1D4ED8" stroke-width="3"/>
+                        <rect x="${midDE.x - 44}" y="${midDE.y - 34}" width="88" height="24" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+                        <text x="${midDE.x}" y="${midDE.y - 17}" text-anchor="middle" fill="#15803D" font-size="14" font-weight="800">DE ∥ BC</text>
+                    ` : ''}
+
+                    <text x="${(A.x + D.x)/2 - 16}" y="${(A.y + D.y)/2}" text-anchor="end" fill="#B45309" font-size="15" font-weight="800">${fmtVN(AD)} cm</text>
+                    <text x="${(A.x + E.x)/2 + 16}" y="${(A.y + E.y)/2}" text-anchor="start" fill="#15803D" font-size="15" font-weight="800">${fmtVN(AE)} cm</text>
+
+                    <circle cx="${A.x}" cy="${A.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${A.x}" y="${A.y - 14}" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="800">A</text>
+                    <circle cx="${B.x}" cy="${B.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${B.x - 18}" y="${B.y + 8}" text-anchor="end" fill="#0F172A" font-size="20" font-weight="800">B</text>
+                    <circle cx="${C.x}" cy="${C.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${C.x + 18}" y="${C.y + 8}" text-anchor="start" fill="#0F172A" font-size="20" font-weight="800">C</text>
+
+                    <circle cx="${D.x}" cy="${D.y}" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <text x="${D.x - 18}" y="${D.y + 5}" text-anchor="end" fill="#B45309" font-size="20" font-weight="800">D</text>
+                    <circle cx="${E.x}" cy="${E.y}" r="8" fill="#22C55E" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <text x="${E.x + 18}" y="${E.y + 5}" text-anchor="start" fill="#15803D" font-size="20" font-weight="800">E</text>
+                `;
+            }
+
+            // ---------------------------------------------------------------
+            // TAB 3: HỆ QUẢ ĐỊNH LÍ THALÈS
+            // ---------------------------------------------------------------
+            else {
+                const t = state.z1.tHeQua;
+                const step = state.z1.stepHeQua;
+                const sep = state.z1.separated;
+
+                const D = { x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) };
+                const E = { x: A.x + t * (C.x - A.x), y: A.y + t * (C.y - A.y) };
+
+                const AD = 12 * t;
+                const AE = 15 * t;
+                const DE = 18 * t;
+
+                stmtTitle.textContent = 'Phát biểu Hệ quả định lí Thalès';
+                stmtText.textContent = '“Nếu một đường thẳng cắt hai cạnh của một tam giác và song song với cạnh còn lại thì nó tạo thành một tam giác mới có ba cạnh tương ứng tỉ lệ với ba cạnh của tam giác đã cho.”';
+
+                ctrlBox.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between font-bold text-base">
+                            <span>Thay đổi vị trí DE ∥ BC (t = ${fmtVN(t, 2)}):</span>
+                            <span class="text-blue-700">DE = ${fmtVN(DE)} cm</span>
+                        </div>
+                        <input type="range" min="3" max="9" step="1" value="${(t*12).toFixed(0)}" oninput="state.z1.tHeQua = Number(this.value)/12; state.z1.stepHeQua = 5; renderZone1();">
+                        <button onclick="state.z1.separated = !state.z1.separated; renderZone1();" class="w-full py-2.5 rounded-xl ${sep ? 'bg-amber-500 text-white' : 'bg-blue-100 text-blue-800 hover:bg-blue-200'} font-extrabold text-base transition">
+                            ${sep ? '🔙 Đưa tam giác ADE về vị trí ban đầu' : '✂️ Tách nhẹ hai tam giác để đối chiếu 3 cặp cạnh'}
+                        </button>
+                    </div>
+                `;
+
+                const stepsHQ = [
+                    'Bước 1: Xét tam giác ABC có AB = 12 cm, AC = 15 cm, BC = 18 cm.',
+                    'Bước 2: Đường thẳng DE song song với BC cắt AB tại D và AC tại E.',
+                    'Bước 3: Tạo thành tam giác mới ADE (màu vàng nhạt) nằm trên tam giác ABC (màu xanh nhạt).',
+                    'Bước 4: Đối chiếu ba cặp cạnh tương ứng: (AD, AB), (AE, AC) và (DE, BC).',
+                    'Bước 5: Thiết lập dãy ba tỉ số bằng nhau theo Hệ quả định lí Thalès.'
+                ];
+                renderStepVisionWidget('z1-step-box', 'z1', step, 5, stepsHQ[step - 1], state.z1.playing);
+
+                formulaBox.innerHTML = `
+                    <div class="font-extrabold text-lg text-amber-900">📐 Hệ quả định lí Thalès (DE ∥ BC)</div>
+                    <div class="p-3.5 rounded-2xl bg-white border border-amber-200 text-lg sm:text-xl text-center">
+                        ${fracHTML(clSeg('AD', 'cl-orange', 'AD'), clSeg('AB', 'cl-orange', 'AB'))} = 
+                        ${fracHTML(clSeg('AE', 'cl-green', 'AE'), clSeg('AC', 'cl-green', 'AC'))} = 
+                        ${fracHTML(clSeg('DE', 'cl-blue', 'DE'), clSeg('BC', 'cl-blue', 'BC'))}
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white border border-amber-200 text-base sm:text-lg font-extrabold text-center text-blue-800">
+                        ${fracHTML(fmtVN(AD), '12')} = ${fracHTML(fmtVN(AE), '15')} = ${fracHTML(fmtVN(DE), '18')} = ${fmtVN(t, 3)}
+                    </div>
+                `;
+
+                liveTable.innerHTML = `
+                    <div class="p-2 rounded-xl bg-amber-50 border border-amber-200"><div class="text-xs font-bold text-amber-700">AD / AB</div><div class="text-base font-extrabold">${fmtVN(AD)} / 12 = ${fmtVN(t, 2)}</div></div>
+                    <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-xs font-bold text-emerald-700">AE / AC</div><div class="text-base font-extrabold">${fmtVN(AE)} / 15 = ${fmtVN(t, 2)}</div></div>
+                    <div class="p-2 rounded-xl bg-blue-50 border border-blue-200"><div class="text-xs font-bold text-blue-700">DE / BC</div><div class="text-base font-extrabold">${fmtVN(DE)} / 18 = ${fmtVN(t, 2)}</div></div>
+                    <div class="p-2 rounded-xl bg-slate-100 border border-slate-300"><div class="text-xs font-bold text-slate-700">Tỉ số chung</div><div class="text-base font-extrabold text-blue-700">${fmtVN(t, 3)}</div></div>
+                `;
+
+                // Khi bật tách hình, dịch tam giác ADE lên trên 36px để quan sát 3 cạnh
+                const dySep = sep ? -36 : 0;
+
+                svg.innerHTML = `
+                    ${sep ? `
+                        <rect x="18" y="14" width="360" height="32" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                        <text x="198" y="35" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">⚠️ Chế độ đối chiếu các cạnh tương ứng</text>
+                    ` : ''}
+
+                    <!-- Tam giác lớn ABC -->
+                    <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(37, 99, 235, 0.12)" stroke="#2563EB" stroke-width="3.5"/>
+                    <line data-svg-seg="AB" class="svg-seg" onclick="toggleHighlightSeg('AB')" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#D97706" stroke-width="4" opacity="0.65"/>
+                    <line data-svg-seg="AC" class="svg-seg" onclick="toggleHighlightSeg('AC')" x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#16A34A" stroke-width="4" opacity="0.65"/>
+                    <line data-svg-seg="BC" class="svg-seg" onclick="toggleHighlightSeg('BC')" x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#2563EB" stroke-width="5.5"/>
+
+                    <!-- Tam giác nhỏ ADE (có thể tách nhẹ) -->
+                    <g transform="translate(0, ${dySep})">
+                        <polygon points="${A.x},${A.y} ${D.x},${D.y} ${E.x},${E.y}" fill="rgba(245, 158, 11, 0.24)" stroke="#F59E0B" stroke-width="2"/>
+                        <line data-svg-seg="AD" class="svg-seg" onclick="toggleHighlightSeg('AD')" x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#F59E0B" stroke-width="6"/>
+                        <line data-svg-seg="AE" class="svg-seg" onclick="toggleHighlightSeg('AE')" x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}" stroke="#22C55E" stroke-width="6"/>
+                        <line data-svg-seg="DE" class="svg-seg" onclick="toggleHighlightSeg('DE')" x1="${D.x}" y1="${D.y}" x2="${E.x}" y2="${E.y}" stroke="#2563EB" stroke-width="6"/>
+
+                        <circle cx="${A.x}" cy="${A.y}" r="6" fill="#B45309"/>
+                        <text x="${A.x}" y="${A.y - 12}" text-anchor="middle" fill="#0F172A" font-size="19" font-weight="800">A</text>
+                        <circle cx="${D.x}" cy="${D.y}" r="6.5" fill="#F59E0B"/>
+                        <text x="${D.x - 16}" y="${D.y + 5}" text-anchor="end" fill="#B45309" font-size="19" font-weight="800">D</text>
+                        <circle cx="${E.x}" cy="${E.y}" r="6.5" fill="#22C55E"/>
+                        <text x="${E.x + 16}" y="${E.y + 5}" text-anchor="start" fill="#15803D" font-size="19" font-weight="800">E</text>
+                        <text x="${(D.x + E.x)/2}" y="${D.y - 10}" text-anchor="middle" fill="#1D4ED8" font-size="15" font-weight="800">DE = ${fmtVN(DE)} cm</text>
+                    </g>
+
+                    <circle cx="${B.x}" cy="${B.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${B.x - 16}" y="${B.y + 8}" text-anchor="end" fill="#0F172A" font-size="19" font-weight="800">B</text>
+                    <circle cx="${C.x}" cy="${C.y}" r="6.5" fill="#1E3A8A"/>
+                    <text x="${C.x + 16}" y="${C.y + 8}" text-anchor="start" fill="#0F172A" font-size="19" font-weight="800">C</text>
+                    <text x="${(B.x + C.x)/2}" y="${B.y + 26}" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="800">BC = 18 cm</text>
+                `;
+            }
+        }
+
+        // Hỗ trợ kéo điểm D trực tiếp bằng chuột hoặc cảm ứng trên cạnh AB
+        function attachDragOnSegment(circleId, A, B, onUpdateT) {
+            const el = document.getElementById(circleId);
+            const svg = document.getElementById('svg-zone1');
+            if (!el || !svg) return;
+
+            let dragging = false;
+            const getTFromEvent = (clientX, clientY) => {
+                const rect = svg.getBoundingClientRect();
+                const sx = ((clientX - rect.left) / rect.width) * 760;
+                const sy = ((clientY - rect.top) / rect.height) * 500;
+                const vx = B.x - A.x, vy = B.y - A.y;
+                const wx = sx - A.x, wy = sy - A.y;
+                return (wx * vx + wy * vy) / (vx * vx + vy * vy);
+            };
+
+            el.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                el.setPointerCapture(e.pointerId);
+            });
+            el.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                onUpdateT(getTFromEvent(e.clientX, e.clientY));
+            });
+            el.addEventListener('pointerup', () => { dragging = false; });
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. KHU VỰC 2 – BÍ MẬT CỦA BÓNG CÂY
+         * ------------------------------------------------------------------- */
+        function toggleMathLens(zone) {
+            state[zone].lens = !state[zone].lens;
+            if (zone === 'zone2') renderZone2();
+            if (zone === 'zone3') renderZone3();
+            if (zone === 'zone4') renderZone4();
+        }
+
+        function updateLensButtonUI(zone) {
+            const btn = document.getElementById(`btn-lens-${zone}`);
+            const lbl = document.getElementById(`label-lens-${zone}`);
+            const active = state[zone].lens;
+            if (!btn || !lbl) return;
+            btn.className = active
+                ? 'px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-lg transition flex items-center gap-2.5 border-2 bg-blue-600 text-white border-blue-700'
+                : 'px-5 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg shadow-md transition flex items-center gap-2.5 border-2 bg-white hover:bg-blue-50 text-blue-700 border-blue-300';
+            lbl.textContent = active ? 'Đang bật Math Lens (Nhấn để tắt)' : 'Bật Ống kính Toán học (Math Lens)';
+        }
+
+        function toggleZone2Merge() {
+            state.z2.merged = !state.z2.merged;
+            if (state.z2.merged && state.z2.step < 6) state.z2.step = 6;
+            renderZone2();
+        }
+
+        function updateZone2Params() {
+            const pH = Math.max(1, Number(document.getElementById('inp-z2-pole').value) || 1.5);
+            const pS = Math.max(1, Number(document.getElementById('inp-z2-pshadow').value) || 2.0);
+            const tS = Math.max(4, Number(document.getElementById('inp-z2-tshadow').value) || 8.0);
+            state.z2.poleH = pH;
+            state.z2.poleS = pS;
+            state.z2.treeS = tS;
+            renderZone2();
+        }
+
+        function resetZone2() {
+            stopAutoPlay();
+            state.z2.poleH = 1.5;
+            state.z2.poleS = 2.0;
+            state.z2.treeS = 8.0;
+            state.z2.merged = false;
+            state.z2.lens = false;
+            state.z2.step = 8;
+            document.getElementById('inp-z2-pole').value = 1.5;
+            document.getElementById('inp-z2-pshadow').value = 2.0;
+            document.getElementById('inp-z2-tshadow').value = 8.0;
+            renderZone2();
+        }
+
+        function renderZone2() {
+            updateLensButtonUI('zone2');
+            const { poleH, poleS, treeS, step, lens } = state.z2;
+            const merged = state.z2.merged || step >= 6;
+            const showLens = lens || step >= 5;
+
+            document.getElementById('val-z2-pole').textContent = `${fmtVN(poleH)} m`;
+            document.getElementById('val-z2-pshadow').textContent = `${fmtVN(poleS)} m`;
+            document.getElementById('val-z2-tshadow').textContent = `${fmtVN(treeS)} m`;
+
+            // Tính toán chính xác chiều cao cây H = poleH * treeS / poleS
+            const treeH = (poleH * treeS) / poleS;
+
+            const stepsZ2 = [
+                'Bước 1: Quan sát cây cổ thụ mọc thẳng đứng trên mặt đất sân trường bằng phẳng.',
+                'Bước 2: Cắm thẳng đứng một chiếc cọc đo có chiều cao DE đã biết.',
+                'Bước 3: Dưới ánh nắng Mặt Trời buổi sáng, cây và cọc cùng tạo ra bóng đổ trên sân.',
+                `Bước 4: Đo được chiều cao cọc DE = ${fmtVN(poleH)} m, bóng cọc DF = ${fmtVN(poleS)} m, bóng cây AC = ${fmtVN(treeS)} m.`,
+                'Bước 5: Bật Ống kính Toán học (Math Lens) để nhận diện hai tam giác vuông tạo bởi vật, bóng và tia nắng song song.',
+                'Bước 6: Trên sơ đồ toán học, tịnh tiến mô hình cọc và bóng cọc sao cho đỉnh bóng F trùng với đỉnh bóng C (DE ∥ AB).',
+                'Bước 7: Áp dụng Hệ quả định lí Thalès trong tam giác ABC với DE ∥ AB.',
+                `Bước 8: Tính được chiều cao cây cổ thụ AB ≈ ${fmtVN(treeH)} m mà không cần trèo lên cây!`
+            ];
+            renderStepVisionWidget('z2-step-box', 'z2', step, 8, stepsZ2[step - 1], state.z2.playing);
+
+            // Công thức toán học
+            document.getElementById('z2-formula-box').innerHTML = `
+                <div class="font-extrabold text-lg text-emerald-900">📐 Lập luận & Hệ quả định lí Thalès</div>
+                <p class="text-sm sm:text-base text-slate-700">
+                    Vì cây (AB) và cọc (DE) cùng thẳng đứng trên mặt đất nên <strong>DE ∥ AB</strong>. Các tia sáng Mặt Trời song song nên khi ghép chung đỉnh bóng C, ta có:
+                </p>
+                ${step >= 7 ? `
+                    <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 text-lg sm:text-xl text-center">
+                        ${fracHTML(clSeg('AB', 'cl-orange', 'AB'), clSeg('DE', 'cl-orange', 'DE'))} = 
+                        ${fracHTML(clSeg('AC', 'cl-green', 'AC'), clSeg('DC', 'cl-green', 'DC'))}
+                        <span class="mx-2">⇒</span>
+                        ${fracHTML('H', fmtVN(poleH))} = ${fracHTML(fmtVN(treeS), fmtVN(poleS))}
+                    </div>
+                ` : ''}
+                ${step >= 8 ? `
+                    <div class="p-3.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-lg sm:text-xl text-center shadow">
+                        H = ${fracHTML(`${fmtVN(poleH)} × ${fmtVN(treeS)}`, fmtVN(poleS))} = ${fmtVN(treeH)} (m)
+                        <div class="text-sm font-semibold text-emerald-100 mt-1">Kết luận: Cây cổ thụ cao khoảng ${fmtVN(treeH)} mét.</div>
+                    </div>
+                ` : `<div class="text-sm font-bold text-emerald-800">👉 Chuyển đến Bước 7 & Bước 8 để xem tỉ lệ thức và kết quả.</div>`}
+            `;
+
+            // Hệ tọa độ chuẩn xác trên SVG 800x500
+            // Mặt đất tại y = 415. Gốc cây A tại x = 150, y = 415.
+            const groundY = 415;
+            const Ax = 150;
+            // Tỉ lệ hiển thị ngang: 12m bóng cây ứng với ~440px => pxPerMeterX = 36
+            // Tỉ lệ hiển thị dọc: chiều cao cây tối đa ~12m ứng với ~270px => pxPerMeterY = 23
+            const pxX = 36;
+            const pxY = 23;
+
+            const Cx = Ax + treeS * pxX; // Đỉnh bóng cây C
+            const Bx = Ax;
+            const By = groundY - Math.min(290, treeH * pxY); // Ngọn cây B
+
+            // Vị trí cọc: nếu merged thì đỉnh bóng F trùng C => chân cọc D = Cx - poleS * pxX
+            // Nếu chưa merged thì đặt cọc ở bên phải x = 670
+            const Dx = merged ? (Cx - poleS * pxX) : 630;
+            const Fx = Dx + poleS * pxX;
+            const Ex = Dx;
+            const Ey = groundY - poleH * pxY;
+
+            const sceneOpacity = showLens ? 0.32 : 1;
+            const svg = document.getElementById('svg-zone2');
+            svg.innerHTML = `
+                <!-- Cảnh quan sân trường thực tế -->
+                <g opacity="${sceneOpacity}" style="transition: opacity 0.35s ease;">
+                    <rect width="800" height="415" fill="#E0F2FE"/>
+                    <rect y="415" width="800" height="85" fill="#86EFAC"/>
+                    <line x1="0" y1="415" x2="800" y2="415" stroke="#16A34A" stroke-width="4"/>
+
+                    <!-- Mặt trời -->
+                    <circle cx="65" cy="65" r="32" fill="#FBBF24" stroke="#FEF08A" stroke-width="4"/>
+
+                    <!-- Cây cổ thụ tỉ lệ theo By -->
+                    <rect x="${Ax - 12}" y="${By + (groundY - By)*0.45}" width="24" height="${(groundY - By)*0.55}" fill="#78350F"/>
+                    <ellipse cx="${Ax}" cy="${By + (groundY - By)*0.32}" rx="${Math.max(42, (groundY - By)*0.32)}" ry="${Math.max(38, (groundY - By)*0.34)}" fill="#16A34A"/>
+                    <ellipse cx="${Ax - 22}" cy="${By + (groundY - By)*0.42}" rx="34" ry="28" fill="#15803D"/>
+                    <ellipse cx="${Ax + 24}" cy="${By + (groundY - By)*0.40}" rx="36" ry="30" fill="#22C55E"/>
+
+                    <!-- Học sinh quan sát -->
+                    <g transform="translate(88, 368)">
+                        <circle cx="0" cy="0" r="9" fill="#FDBA74"/>
+                        <rect x="-7" y="10" width="14" height="22" rx="4" fill="#2563EB"/>
+                        <line x1="-4" y1="32" x2="-4" y2="47" stroke="#1E293B" stroke-width="3.5"/>
+                        <line x1="4" y1="32" x2="4" y2="47" stroke="#1E293B" stroke-width="3.5"/>
+                    </g>
+                </g>
+
+                <!-- Bóng đổ trên mặt đất (Bước >= 3) -->
+                ${step >= 3 ? `
+                    <line x1="${Ax}" y1="${groundY}" x2="${Cx}" y2="${groundY}" stroke="#0F172A" stroke-width="9" opacity="0.28" stroke-linecap="round"/>
+                    <line x1="${Dx}" y1="${groundY}" x2="${Fx}" y2="${groundY}" stroke="#0F172A" stroke-width="8" opacity="0.35" stroke-linecap="round"/>
+                    <!-- Tia nắng Mặt Trời song song -->
+                    <line x1="${Bx}" y1="${By}" x2="${Cx}" y2="${groundY}" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="7 5"/>
+                    <line x1="${Ex}" y1="${Ey}" x2="${Fx}" y2="${groundY}" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="7 5"/>
+                ` : ''}
+
+                <!-- Cọc đo thẳng đứng (Bước >= 2) -->
+                ${step >= 2 ? `
+                    <line x1="${Dx}" y1="${groundY}" x2="${Ex}" y2="${Ey}" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+                ` : ''}
+
+                <!-- Lớp phủ Sơ đồ Hình học khi bật Math Lens -->
+                ${showLens ? `
+                    <polygon points="${Ax},${groundY} ${Bx},${By} ${Cx},${groundY}" fill="rgba(34, 197, 94, 0.14)" stroke="#16A34A" stroke-width="2.5"/>
+                    <polygon points="${Dx},${groundY} ${Ex},${Ey} ${Fx},${groundY}" fill="rgba(245, 158, 11, 0.24)" stroke="#D97706" stroke-width="2.5"/>
+
+                    <!-- Đoạn thẳng Color Link -->
+                    <line data-svg-seg="AB" class="svg-seg" onclick="toggleHighlightSeg('AB')" x1="${Ax}" y1="${groundY}" x2="${Bx}" y2="${By}" stroke="#F59E0B" stroke-width="5.5"/>
+                    <line data-svg-seg="DE" class="svg-seg" onclick="toggleHighlightSeg('DE')" x1="${Dx}" y1="${groundY}" x2="${Ex}" y2="${Ey}" stroke="#D97706" stroke-width="5.5"/>
+                    <line data-svg-seg="AC" class="svg-seg" onclick="toggleHighlightSeg('AC')" x1="${Ax}" y1="${groundY}" x2="${Cx}" y2="${groundY}" stroke="#22C55E" stroke-width="5"/>
+                    <line data-svg-seg="DC" class="svg-seg" onclick="toggleHighlightSeg('DC')" x1="${Dx}" y1="${groundY + 5}" x2="${Fx}" y2="${groundY + 5}" stroke="#14B8A6" stroke-width="5"/>
+
+                    <!-- Kí hiệu góc vuông -->
+                    <polyline points="${Ax},${groundY - 14} ${Ax + 14},${groundY - 14} ${Ax + 14},${groundY}" fill="none" stroke="#1E293B" stroke-width="2"/>
+                    <polyline points="${Dx},${groundY - 12} ${Dx + 12},${groundY - 12} ${Dx + 12},${groundY}" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+                    <!-- Nhãn các điểm -->
+                    <circle cx="${Ax}" cy="${groundY}" r="5.5" fill="#1E3A8A"/>
+                    <text x="${Ax - 14}" y="${groundY + 22}" fill="#0F172A" font-size="18" font-weight="800">A</text>
+                    <circle cx="${Bx}" cy="${By}" r="5.5" fill="#1E3A8A"/>
+                    <text x="${Bx - 14}" y="${By + 5}" fill="#0F172A" font-size="18" font-weight="800">B</text>
+                    <circle cx="${Cx}" cy="${groundY}" r="5.5" fill="#1E3A8A"/>
+                    <text x="${Cx + 10}" y="${groundY + 22}" fill="#0F172A" font-size="18" font-weight="800">${merged ? 'C ≡ F' : 'C'}</text>
+
+                    <circle cx="${Dx}" cy="${groundY}" r="5.5" fill="#1D4ED8"/>
+                    <text x="${Dx - 8}" y="${groundY + 22}" fill="#1D4ED8" font-size="18" font-weight="800">D</text>
+                    <circle cx="${Ex}" cy="${Ey}" r="5.5" fill="#1D4ED8"/>
+                    <text x="${Ex - 10}" y="${Ey - 10}" fill="#1D4ED8" font-size="18" font-weight="800">E</text>
+                    ${!merged ? `<text x="${Fx + 8}" y="${groundY + 22}" fill="#1D4ED8" font-size="18" font-weight="800">F</text>` : ''}
+                ` : ''}
+
+                <!-- Nhãn số đo (Bước >= 4) -->
+                ${step >= 4 ? `
+                    <text x="${Ex - 14}" y="${(groundY + Ey)/2}" text-anchor="end" fill="#1D4ED8" font-size="15" font-weight="800">DE = ${fmtVN(poleH)} m</text>
+                    <text x="${(Dx + Fx)/2}" y="${groundY + 38}" text-anchor="middle" fill="#0F766E" font-size="15" font-weight="800">Bóng cọc = ${fmtVN(poleS)} m</text>
+                    <text x="${(Ax + Cx)/2}" y="${groundY + 62}" text-anchor="middle" fill="#15803D" font-size="16" font-weight="800">Bóng cây AC = ${fmtVN(treeS)} m</text>
+                ` : ''}
+
+                <!-- Đường đo chiều cao cây phát sáng khi công bố kết quả (Bước 8) -->
+                ${step >= 8 ? `
+                    <line x1="${Ax - 28}" y1="${groundY}" x2="${Ax - 28}" y2="${By}" stroke="#EF4444" stroke-width="4" stroke-dasharray="6 4"/>
+                    <rect x="${Ax - 125}" y="${(groundY + By)/2 - 16}" width="92" height="32" rx="8" fill="#EF4444"/>
+                    <text x="${Ax - 79}" y="${(groundY + By)/2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">H = ${fmtVN(treeH)} m</text>
+                ` : ''}
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. KHU VỰC 3 – CHINH PHỤC CHIỀU CAO TÒA NHÀ
+         * ------------------------------------------------------------------- */
+        function updateZone3Params() {
+            const eyeH = Number(document.getElementById('inp-z3-eye').value);
+            let poleH = Number(document.getElementById('inp-z3-pole').value);
+            const d = Number(document.getElementById('inp-z3-d').value);
+            let L = Number(document.getElementById('inp-z3-L').value);
+            const warn = document.getElementById('z3-warning');
+
+            // Bảo đảm điều kiện hình học: chiều cao cọc > độ cao mắt, L > d
+            let msg = '';
+            if (poleH <= eyeH + 0.2) {
+                poleH = Number((eyeH + 0.3).toFixed(1));
+                document.getElementById('inp-z3-pole').value = poleH;
+                msg = 'Điều chỉnh tự động: Chiều cao cọc phải lớn hơn độ cao mắt người quan sát.';
+            }
+            if (L <= d + 1) {
+                L = d + 2;
+                document.getElementById('inp-z3-L').value = L;
+                msg = 'Điều chỉnh tự động: Khoảng cách đến tòa nhà phải lớn hơn khoảng cách đến cọc.';
+            }
+
+            if (msg) {
+                warn.textContent = msg;
+                warn.classList.remove('hidden');
+            } else {
+                warn.classList.add('hidden');
+            }
+
+            state.z3.eyeH = eyeH;
+            state.z3.poleH = poleH;
+            state.z3.distPole = d;
+            state.z3.distBldg = L;
+            renderZone3();
+        }
+
+        function resetZone3() {
+            stopAutoPlay();
+            state.z3.eyeH = 1.5;
+            state.z3.poleH = 3.1;
+            state.z3.distPole = 2.0;
+            state.z3.distBldg = 10.0;
+            state.z3.lens = false;
+            state.z3.step = 9;
+            document.getElementById('inp-z3-eye').value = 1.5;
+            document.getElementById('inp-z3-pole').value = 3.1;
+            document.getElementById('inp-z3-d').value = 2.0;
+            document.getElementById('inp-z3-L').value = 10.0;
+            document.getElementById('z3-warning').classList.add('hidden');
+            renderZone3();
+        }
+
+        function renderZone3() {
+            updateLensButtonUI('zone3');
+            const { eyeH, poleH, distPole, distBldg, step, lens } = state.z3;
+            const showLens = lens || step >= 6;
+
+            document.getElementById('val-z3-eye').textContent = `${fmtVN(eyeH)} m`;
+            document.getElementById('val-z3-pole').textContent = `${fmtVN(poleH)} m`;
+            document.getElementById('val-z3-d').textContent = `${fmtVN(distPole)} m`;
+            document.getElementById('val-z3-L').textContent = `${fmtVN(distBldg)} m`;
+
+            // Tính toán chính xác theo hệ quả định lí Thalès:
+            // BC = poleH - eyeH; DE = BC * (distBldg / distPole); H = DE + eyeH
+            const BC = poleH - eyeH;
+            const DE = (BC * distBldg) / distPole;
+            const totalH = DE + eyeH;
+
+            const stepsZ3 = [
+                'Bước 1: Quan sát người đứng tại O, cọc đặt thẳng đứng tại P và tòa nhà ba tầng tại Q.',
+                `Bước 2: Xác định độ cao mắt người quan sát AO = ${fmtVN(eyeH)} m và chiều cao toàn bộ cọc BP = ${fmtVN(poleH)} m.`,
+                'Bước 3: Vẽ đường thẳng nằm ngang qua mắt A cắt cọc tại C và cắt tòa nhà tại E (A, C, E thẳng hàng).',
+                'Bước 4: Ngắm sao cho mắt A, đỉnh cọc B và đỉnh tòa nhà D thẳng hàng (đường ngắm ABD).',
+                'Bước 5: Vì cọc và tòa nhà cùng thẳng đứng nên BC ∥ DE.',
+                'Bước 6: Bật Ống kính Toán học (Math Lens) để làm nổi bật hai tam giác ABC và ADE.',
+                `Bước 7: Tính đoạn cọc nhô cao hơn tầm mắt: BC = ${fmtVN(poleH)} − ${fmtVN(eyeH)} = ${fmtVN(BC)} m, rồi lập tỉ lệ thức BC/DE = AC/AE.`,
+                `Bước 8: Tính phần chiều cao phía trên tầm mắt: DE = ${fmtVN(DE)} m.`,
+                `Bước 9: Cộng thêm độ cao mắt AO = ${fmtVN(eyeH)} m ⇒ Chiều cao tòa nhà DQ = ${fmtVN(totalH)} m!`
+            ];
+            renderStepVisionWidget('z3-step-box', 'z3', step, 9, stepsZ3[step - 1], state.z3.playing);
+
+            document.getElementById('z3-formula-box').innerHTML = `
+                <div class="font-extrabold text-lg text-amber-900">📐 Thiết lập công thức đo chiều cao tòa nhà</div>
+                <div class="text-sm sm:text-base text-slate-800 space-y-1.5">
+                    <div>• Phần cọc cao hơn tầm mắt: <strong>BC = BP − AO = ${fmtVN(poleH)} − ${fmtVN(eyeH)} = ${fmtVN(BC)} m</strong>.</div>
+                    <div>• Áp dụng Hệ quả định lí Thalès trong tam giác ADE (có <strong>BC ∥ DE</strong>):</div>
+                </div>
+                ${step >= 7 ? `
+                    <div class="p-3 rounded-2xl bg-white border border-amber-200 text-lg sm:text-xl text-center">
+                        ${fracHTML(clSeg('BC', 'cl-orange', 'BC'), clSeg('DE', 'cl-orange', 'DE'))} = 
+                        ${fracHTML(clSeg('AC', 'cl-green', 'AC'), clSeg('AE', 'cl-green', 'AE'))}
+                        <span class="mx-2">⇒</span>
+                        ${fracHTML(fmtVN(BC), 'DE')} = ${fracHTML(fmtVN(distPole), fmtVN(distBldg))}
+                    </div>
+                ` : ''}
+                ${step >= 8 ? `
+                    <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-base sm:text-lg font-bold text-center text-blue-800">
+                        ⇒ DE = ${fracHTML(`${fmtVN(BC)} × ${fmtVN(distBldg)}`, fmtVN(distPole))} = ${fmtVN(DE)} (m)
+                    </div>
+                ` : ''}
+                ${step >= 9 ? `
+                    <div class="p-3.5 rounded-2xl bg-amber-600 text-white font-extrabold text-lg sm:text-xl text-center shadow">
+                        DQ = DE + AO = ${fmtVN(DE)} + ${fmtVN(eyeH)} = ${fmtVN(totalH)} (m)
+                        <div class="text-sm font-semibold text-amber-100 mt-1">Kết luận: Tòa nhà cao khoảng ${fmtVN(totalH)} mét.</div>
+                    </div>
+                ` : ''}
+            `;
+
+            // Tọa độ hình học bảo đảm A, B, D luôn nằm trên cùng một đường ngắm thẳng!
+            const groundY = 435;
+            const Ox = 110;
+            // Tỉ lệ ngang theo L
+            const maxSpanPx = 540;
+            const pxX = maxSpanPx / distBldg;
+            const Px = Ox + distPole * pxX;
+            const Qx = Ox + distBldg * pxX;
+
+            // Tỉ lệ dọc bảo đảm đỉnh D không vượt khung SVG
+            const pxY = Math.min(34, 345 / Math.max(totalH, 8));
+            const Ay = groundY - eyeH * pxY;
+            const By = groundY - poleH * pxY;
+            const Dy = groundY - totalH * pxY; // Đảm bảo (Dy - Ay)/(Qx - Ox) === (By - Ay)/(Px - Ox) chính xác tuyệt đối!
+
+            const sceneOpacity = showLens ? 0.32 : 1;
+            const svg = document.getElementById('svg-zone3');
+            svg.innerHTML = `
+                <!-- Cảnh quan sân trường & Tòa nhà ba tầng -->
+                <g opacity="${sceneOpacity}" style="transition: opacity 0.35s ease;">
+                    <rect width="800" height="435" fill="#E0F2FE"/>
+                    <rect y="435" width="800" height="65" fill="#CBD5E1"/>
+                    <line x1="0" y1="435" x2="800" y2="435" stroke="#64748B" stroke-width="4"/>
+
+                    <!-- Tòa nhà chiều cao đúng tới Dy -->
+                    <rect x="${Qx}" y="${Dy}" width="115" height="${groundY - Dy}" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                    <polygon points="${Qx - 6},${Dy} ${Qx + 57.5},${Dy - 18} ${Qx + 121},${Dy}" fill="#EA580C"/>
+                    <!-- Cửa sổ tòa nhà -->
+                    <rect x="${Qx + 18}" y="${Dy + (groundY - Dy)*0.15}" width="28" height="22" rx="3" fill="#38BDF8"/>
+                    <rect x="${Qx + 68}" y="${Dy + (groundY - Dy)*0.15}" width="28" height="22" rx="3" fill="#38BDF8"/>
+                    <rect x="${Qx + 18}" y="${Dy + (groundY - Dy)*0.45}" width="28" height="22" rx="3" fill="#38BDF8"/>
+                    <rect x="${Qx + 68}" y="${Dy + (groundY - Dy)*0.45}" width="28" height="22" rx="3" fill="#38BDF8"/>
+                    <rect x="${Qx + 42}" y="${groundY - 38}" width="32" height="38" rx="3" fill="#92400E"/>
+
+                    <!-- Học sinh quan sát tại O -->
+                    <circle cx="${Ox}" cy="${Ay}" r="8" fill="#FDBA74"/>
+                    <rect x="${Ox - 7}" y="${Ay + 8}" width="14" height="${(groundY - Ay)*0.52}" rx="4" fill="#2563EB"/>
+                    <line x1="${Ox - 4}" y1="${Ay + 8 + (groundY - Ay)*0.52}" x2="${Ox - 4}" y2="${groundY}" stroke="#1E293B" stroke-width="3.5"/>
+                    <line x1="${Ox + 4}" y1="${Ay + 8 + (groundY - Ay)*0.52}" x2="${Ox + 4}" y2="${groundY}" stroke="#1E293B" stroke-width="3.5"/>
+                </g>
+
+                <!-- Cọc đo tại P (Bước >= 2) -->
+                ${step >= 2 ? `
+                    <line x1="${Px}" y1="${groundY}" x2="${Px}" y2="${By}" stroke="#14B8A6" stroke-width="6" stroke-linecap="round"/>
+                ` : ''}
+
+                <!-- Đường ngang qua mắt ACE (Bước >= 3) -->
+                ${step >= 3 ? `
+                    <line x1="${Ox}" y1="${Ay}" x2="${Qx}" y2="${Ay}" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 4"/>
+                ` : ''}
+
+                <!-- Đường ngắm thẳng ABD (Bước >= 4) -->
+                ${step >= 4 ? `
+                    <line x1="${Ox}" y1="${Ay}" x2="${Qx}" y2="${Dy}" stroke="#EF4444" stroke-width="3" stroke-dasharray="7 4"/>
+                ` : ''}
+
+                <!-- Lớp sơ đồ hình học Math Lens -->
+                ${showLens ? `
+                    <polygon points="${Ox},${Ay} ${Px},${Ay} ${Px},${By}" fill="rgba(245, 158, 11, 0.25)" stroke="#D97706" stroke-width="2.5"/>
+                    <polygon points="${Ox},${Ay} ${Qx},${Ay} ${Qx},${Dy}" fill="rgba(37, 99, 235, 0.11)" stroke="#2563EB" stroke-width="2.5"/>
+
+                    <line data-svg-seg="BC" class="svg-seg" onclick="toggleHighlightSeg('BC')" x1="${Px}" y1="${Ay}" x2="${Px}" y2="${By}" stroke="#F59E0B" stroke-width="6"/>
+                    <line data-svg-seg="DE" class="svg-seg" onclick="toggleHighlightSeg('DE')" x1="${Qx}" y1="${Ay}" x2="${Qx}" y2="${Dy}" stroke="#D97706" stroke-width="6"/>
+                    <line data-svg-seg="AC" class="svg-seg" onclick="toggleHighlightSeg('AC')" x1="${Ox}" y1="${Ay}" x2="${Px}" y2="${Ay}" stroke="#22C55E" stroke-width="5.5"/>
+                    <line data-svg-seg="AE" class="svg-seg" onclick="toggleHighlightSeg('AE')" x1="${Ox}" y1="${Ay + 5}" x2="${Qx}" y2="${Ay + 5}" stroke="#14B8A6" stroke-width="4.5"/>
+
+                    <!-- Kí hiệu góc vuông tại C và E -->
+                    <polyline points="${Px},${Ay - 11} ${Px - 11},${Ay - 11} ${Px - 11},${Ay}" fill="none" stroke="#1E293B" stroke-width="2"/>
+                    <polyline points="${Qx},${Ay - 12} ${Qx - 12},${Ay - 12} ${Qx - 12},${Ay}" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+                    <!-- Các điểm A, O, B, C, P, D, E, Q -->
+                    <circle cx="${Ox}" cy="${Ay}" r="5" fill="#1E3A8A"/><text x="${Ox - 14}" y="${Ay + 4}" text-anchor="end" font-size="17" font-weight="800">A</text>
+                    <circle cx="${Ox}" cy="${groundY}" r="5" fill="#1E3A8A"/><text x="${Ox - 14}" y="${groundY + 18}" text-anchor="end" font-size="17" font-weight="800">O</text>
+
+                    <circle cx="${Px}" cy="${By}" r="5" fill="#0F766E"/><text x="${Px - 10}" y="${By - 8}" text-anchor="end" font-size="17" font-weight="800" fill="#0F766E">B</text>
+                    <circle cx="${Px}" cy="${Ay}" r="5" fill="#0F766E"/><text x="${Px + 8}" y="${Ay - 8}" font-size="17" font-weight="800" fill="#0F766E">C</text>
+                    <circle cx="${Px}" cy="${groundY}" r="5" fill="#0F766E"/><text x="${Px}" y="${groundY + 20}" text-anchor="middle" font-size="17" font-weight="800" fill="#0F766E">P</text>
+
+                    <circle cx="${Qx}" cy="${Dy}" r="5.5" fill="#B45309"/><text x="${Qx - 12}" y="${Dy - 6}" text-anchor="end" font-size="17" font-weight="800" fill="#B45309">D</text>
+                    <circle cx="${Qx}" cy="${Ay}" r="5.5" fill="#B45309"/><text x="${Qx - 12}" y="${Ay - 8}" text-anchor="end" font-size="17" font-weight="800" fill="#B45309">E</text>
+                    <circle cx="${Qx}" cy="${groundY}" r="5.5" fill="#B45309"/><text x="${Qx}" y="${groundY + 20}" text-anchor="middle" font-size="17" font-weight="800" fill="#B45309">Q</text>
+                ` : ''}
+
+                <!-- Nhãn thông số -->
+                <text x="${Ox - 22}" y="${(Ay + groundY)/2 + 4}" text-anchor="end" fill="#1D4ED8" font-size="14" font-weight="800">AO=${fmtVN(eyeH)}m</text>
+                <text x="${(Ox + Px)/2}" y="${groundY + 22}" text-anchor="middle" fill="#15803D" font-size="14" font-weight="800">d=${fmtVN(distPole)}m</text>
+                <text x="${(Ox + Qx)/2}" y="${groundY + 46}" text-anchor="middle" fill="#0F766E" font-size="15" font-weight="800">Khoảng cách đến tòa nhà L = ${fmtVN(distBldg)} m</text>
+
+                ${step >= 9 ? `
+                    <rect x="${Qx + 12}" y="${(Dy + groundY)/2 - 18}" width="92" height="36" rx="8" fill="#D97706"/>
+                    <text x="${Qx + 58}" y="${(Dy + groundY)/2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">H = ${fmtVN(totalH)} m</text>
+                ` : ''}
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. KHU VỰC 4 – KHOẢNG CÁCH BÊN KIA SÔNG
+         * ------------------------------------------------------------------- */
+        function updateZone4Params() {
+            const bd = Number(document.getElementById('inp-z4-bd').value);
+            const bc = Number(document.getElementById('inp-z4-bc').value);
+            let de = Number(document.getElementById('inp-z4-de').value);
+            const warn = document.getElementById('z4-warning');
+
+            // Điều kiện bắt buộc: DE > BC để mẫu số (DE - BC) > 0
+            if (de <= bc + 1) {
+                de = bc + 2;
+                document.getElementById('inp-z4-de').value = de;
+                warn.textContent = 'Điều chỉnh tự động: Đoạn DE phải lớn hơn đoạn BC để bảo đảm hai đường ngắm cắt nhau phía bờ đối diện.';
+                warn.classList.remove('hidden');
+            } else {
+                warn.classList.add('hidden');
+            }
+
+            state.z4.bd = bd;
+            state.z4.bc = bc;
+            state.z4.de = de;
+            renderZone4();
+        }
+
+        function resetZone4() {
+            stopAutoPlay();
+            state.z4.bd = 12;
+            state.z4.bc = 8;
+            state.z4.de = 20;
+            state.z4.lens = false;
+            state.z4.step = 10;
+            document.getElementById('inp-z4-bd').value = 12;
+            document.getElementById('inp-z4-bc').value = 8;
+            document.getElementById('inp-z4-de').value = 20;
+            document.getElementById('z4-warning').classList.add('hidden');
+            renderZone4();
+        }
+
+        function renderZone4() {
+            updateLensButtonUI('zone4');
+            const { bd, bc, de, step, lens } = state.z4;
+            const showLens = lens || step >= 7;
+
+            document.getElementById('val-z4-bd').textContent = `${fmtVN(bd)} m`;
+            document.getElementById('val-z4-bc').textContent = `${fmtVN(bc)} m`;
+            document.getElementById('val-z4-de').textContent = `${fmtVN(de)} m`;
+
+            // Công thức chính xác: AB = (BD * BC) / (DE - BC)
+            const riverW = (bd * bc) / (de - bc);
+
+            const stepsZ4 = [
+                'Bước 1: Quan sát dòng sông từ trên cao với hai bờ sông thẳng và song song.',
+                'Bước 2: Chọn một vật mốc A (gốc cây hoặc cột mốc) cố định ở bờ sông đối diện.',
+                `Bước 3: Xác định điểm B ở bờ gần sao cho AB ⊥ bờ sông, rồi lùi thẳng hàng ra điểm D an toàn với BD = ${fmtVN(bd)} m.`,
+                `Bước 4: Từ B kẻ đường vuông góc với AB lấy điểm C (BC = ${fmtVN(bc)} m); từ D kẻ đường vuông góc lấy điểm E (DE = ${fmtVN(de)} m).`,
+                'Bước 5: Ngắm sao cho ba điểm A, C, E thẳng hàng.',
+                'Bước 6: Vì BC và DE cùng vuông góc với AD nên BC ∥ DE.',
+                'Bước 7: Bật Ống kính Toán học (Math Lens) để quan sát tam giác ADE có BC ∥ DE.',
+                'Bước 8: Thiết lập tỉ lệ thức AB/AD = BC/DE theo Hệ quả định lí Thalès.',
+                `Bước 9: Giải phương trình tìm ẩn x = AB với AD = x + ${fmtVN(bd)}.`,
+                `Bước 10: Kết luận chiều rộng dòng sông tại vị trí đo là AB = ${fmtVN(riverW)} mét!`
+            ];
+            renderStepVisionWidget('z4-step-box', 'z4', step, 10, stepsZ4[step - 1], state.z4.playing);
+
+            document.getElementById('z4-formula-box').innerHTML = `
+                <div class="font-extrabold text-lg text-teal-900">📐 Thiết lập & Giải phương trình tìm chiều rộng sông</div>
+                <div class="text-sm sm:text-base text-slate-800">
+                    Đặt chiều rộng dòng sông <strong>AB = x (m)</strong> (x > 0) ⇒ <strong>AD = x + ${fmtVN(bd)} (m)</strong>. Vì <strong>BC ∥ DE</strong> nên:
+                </div>
+                ${step >= 8 ? `
+                    <div class="p-3 rounded-2xl bg-white border border-teal-200 text-lg sm:text-xl text-center">
+                        ${fracHTML(clSeg('AB', 'cl-orange', 'AB'), clSeg('AD', 'cl-orange', 'AD'))} = 
+                        ${fracHTML(clSeg('BC', 'cl-blue', 'BC'), clSeg('DE', 'cl-blue', 'DE'))}
+                        <span class="mx-2">⇒</span>
+                        ${fracHTML('x', `x + ${fmtVN(bd)}`)} = ${fracHTML(fmtVN(bc), fmtVN(de))}
+                    </div>
+                ` : ''}
+                ${step >= 9 ? `
+                    <div class="p-3 rounded-2xl bg-white border border-teal-200 text-sm sm:text-base font-bold text-slate-800 space-y-1">
+                        <div>⇔ ${fmtVN(de)}x = ${fmtVN(bc)}(x + ${fmtVN(bd)})</div>
+                        <div>⇔ ${fmtVN(de)}x = ${fmtVN(bc)}x + ${fmtVN(bc * bd)}</div>
+                        <div>⇔ (${fmtVN(de)} − ${fmtVN(bc)})x = ${fmtVN(bc * bd)} ⇔ ${fmtVN(de - bc)}x = ${fmtVN(bc * bd)}</div>
+                    </div>
+                ` : ''}
+                ${step >= 10 ? `
+                    <div class="p-3.5 rounded-2xl bg-teal-600 text-white font-extrabold text-lg sm:text-xl text-center shadow">
+                        x = ${fracHTML(fmtVN(bc * bd), fmtVN(de - bc))} = ${fmtVN(riverW)} (m)
+                        <div class="text-sm font-semibold text-teal-100 mt-1">Kết luận: Chiều rộng dòng sông tại vị trí đo là ${fmtVN(riverW)} mét.</div>
+                    </div>
+                ` : ''}
+            `;
+
+            // Tính tọa độ SVG bảo đảm A, C, E thẳng hàng tuyệt đối và BC // DE
+            // Đặt điểm B (bờ gần) tại y = 240, điểm A (bờ xa) tại y = 75 => chiều rộng sông hiển thị = 165px
+            const By = 240;
+            const Ay = 75;
+            const riverPx = By - Ay; // 165px ứng với riverW mét
+            const scaleY = riverPx / riverW;
+            // Giới hạn Dy trong khung dưới của bản đồ (tối đa y = 475)
+            const Dy = Math.min(475, By + bd * scaleY);
+            const actualScaleY = (Dy - By) / bd;
+            const actualAy = By - riverW * actualScaleY;
+
+            // Tọa độ X: đặt đường thẳng ABD tại x = 220
+            const Bx = 220, Ax = 220, Dx = 220;
+            // Tỉ lệ ngang cho DE tối đa ~440px
+            const scaleX = Math.min(22, 430 / de);
+            const Cx = Bx + bc * scaleX;
+            const Ex = Dx + de * scaleX;
+            // Kiểm tra thẳng hàng A, C, E: (Cx - Ax)/(By - actualAy) = bc*scaleX / (riverW*actualScaleY)
+            // và (Ex - Ax)/(Dy - actualAy) = de*scaleX / ((riverW+bd)*actualScaleY).
+            // Vì bc/riverW = de/(riverW+bd) nên hai tỉ số này BẰNG NHAU TUYỆT ĐỐI!
+
+            const sceneOpacity = showLens ? 0.35 : 1;
+            const svg = document.getElementById('svg-zone4');
+            svg.innerHTML = `
+                <!-- Khung cảnh dòng sông nhìn từ trên cao -->
+                <g opacity="${sceneOpacity}" style="transition: opacity 0.35s ease;">
+                    <!-- Bờ đối diện phía trên -->
+                    <rect x="0" y="0" width="800" height="${By}" fill="#BBF7D0"/>
+                    <!-- Mặt nước dòng sông từ actualAy đến By -->
+                    <rect x="0" y="${actualAy}" width="800" height="${By - actualAy}" fill="#38BDF8"/>
+                    <!-- Gợn sóng nước chảy -->
+                    <path d="M40,${actualAy + (By - actualAy)*0.32} Q220,${actualAy + (By - actualAy)*0.25} 400,${actualAy + (By - actualAy)*0.32} T760,${actualAy + (By - actualAy)*0.32}" fill="none" stroke="#E0F2FE" stroke-width="3" class="anim-wave"/>
+                    <path d="M60,${actualAy + (By - actualAy)*0.68} Q260,${actualAy + (By - actualAy)*0.60} 460,${actualAy + (By - actualAy)*0.68} T750,${actualAy + (By - actualAy)*0.68}" fill="none" stroke="#E0F2FE" stroke-width="3" class="anim-wave"/>
+                    <!-- Bờ sông & vùng đất an toàn phía dưới -->
+                    <rect x="0" y="${By}" width="800" height="${520 - By}" fill="#86EFAC"/>
+                    <line x1="0" y1="${actualAy}" x2="800" y2="${actualAy}" stroke="#15803D" stroke-width="4"/>
+                    <line x1="0" y1="${By}" x2="800" y2="${By}" stroke="#15803D" stroke-width="4"/>
+
+                    <!-- Cây xanh trang trí trên bờ -->
+                    <circle cx="95" cy="40" r="22" fill="#16A34A"/>
+                    <circle cx="690" cy="45" r="24" fill="#15803D"/>
+                    <circle cx="90" cy="390" r="26" fill="#16A34A"/>
+                    <circle cx="715" cy="430" r="28" fill="#22C55E"/>
+                </g>
+
+                <!-- Vật mốc A bên bờ đối diện (Bước >= 2) -->
+                ${step >= 2 ? `
+                    <circle cx="${Ax}" cy="${actualAy}" r="9" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <text x="${Ax}" y="${actualAy - 15}" text-anchor="middle" fill="#B91C1C" font-size="18" font-weight="800">Mốc A</text>
+                ` : ''}
+
+                <!-- Các điểm B, D trên đất liền (Bước >= 3) -->
+                ${step >= 3 ? `
+                    <line x1="${Bx}" y1="${By}" x2="${Dx}" y2="${Dy}" stroke="#2563EB" stroke-width="4.5"/>
+                    <circle cx="${Bx}" cy="${By}" r="6.5" fill="#1D4ED8"/>
+                    <text x="${Bx - 14}" y="${By + 5}" text-anchor="end" fill="#1E3A8A" font-size="18" font-weight="800">B</text>
+                    <circle cx="${Dx}" cy="${Dy}" r="6.5" fill="#1D4ED8"/>
+                    <text x="${Dx - 14}" y="${Dy + 5}" text-anchor="end" fill="#1E3A8A" font-size="18" font-weight="800">D</text>
+                ` : ''}
+
+                <!-- Các điểm C, E (Bước >= 4) -->
+                ${step >= 4 ? `
+                    <line data-svg-seg="BC" class="svg-seg" onclick="toggleHighlightSeg('BC')" x1="${Bx}" y1="${By}" x2="${Cx}" y2="${By}" stroke="#F59E0B" stroke-width="5"/>
+                    <line data-svg-seg="DE" class="svg-seg" onclick="toggleHighlightSeg('DE')" x1="${Dx}" y1="${Dy}" x2="${Ex}" y2="${Dy}" stroke="#0D9488" stroke-width="5"/>
+                    <circle cx="${Cx}" cy="${By}" r="6.5" fill="#D97706"/>
+                    <text x="${Cx + 12}" y="${By - 6}" fill="#B45309" font-size="18" font-weight="800">C</text>
+                    <circle cx="${Ex}" cy="${Dy}" r="6.5" fill="#0F766E"/>
+                    <text x="${Ex + 12}" y="${Dy + 6}" fill="#0F766E" font-size="18" font-weight="800">E</text>
+                ` : ''}
+
+                <!-- Đường ngắm thẳng A - C - E (Bước >= 5) -->
+                ${step >= 5 ? `
+                    <line x1="${Ax}" y1="${actualAy}" x2="${Ex}" y2="${Dy}" stroke="#EF4444" stroke-width="3" stroke-dasharray="7 4"/>
+                ` : ''}
+
+                <!-- Lớp phủ Math Lens -->
+                ${showLens ? `
+                    <polygon points="${Ax},${actualAy} ${Bx},${By} ${Cx},${By}" fill="rgba(245, 158, 11, 0.25)" stroke="#D97706" stroke-width="2"/>
+                    <polygon points="${Ax},${actualAy} ${Dx},${Dy} ${Ex},${Dy}" fill="rgba(37, 99, 235, 0.12)" stroke="#2563EB" stroke-width="2"/>
+                    <line data-svg-seg="AB" class="svg-seg" onclick="toggleHighlightSeg('AB')" x1="${Ax}" y1="${actualAy}" x2="${Bx}" y2="${By}" stroke="#F59E0B" stroke-width="6"/>
+                    <line data-svg-seg="AD" class="svg-seg" onclick="toggleHighlightSeg('AD')" x1="${Ax - 6}" y1="${actualAy}" x2="${Dx - 6}" y2="${Dy}" stroke="#EA580C" stroke-width="4.5" stroke-dasharray="6 3"/>
+                    <!-- Kí hiệu vuông góc -->
+                    <polyline points="${Bx},${By + 12} ${Bx + 12},${By + 12} ${Bx + 12},${By}" fill="none" stroke="#1E293B" stroke-width="2"/>
+                    <polyline points="${Dx},${Dy - 12} ${Dx + 12},${Dy - 12} ${Dx + 12},${Dy}" fill="none" stroke="#1E293B" stroke-width="2"/>
+                ` : ''}
+
+                <!-- Nhãn thông số -->
+                ${step >= 4 ? `
+                    <text x="${Bx - 12}" y="${(By + Dy)/2}" text-anchor="end" fill="#1E3A8A" font-size="15" font-weight="800">BD = ${fmtVN(bd)} m</text>
+                    <text x="${(Bx + Cx)/2}" y="${By - 10}" text-anchor="middle" fill="#B45309" font-size="15" font-weight="800">BC = ${fmtVN(bc)} m</text>
+                    <text x="${(Dx + Ex)/2}" y="${Dy + 22}" text-anchor="middle" fill="#0F766E" font-size="15" font-weight="800">DE = ${fmtVN(de)} m</text>
+                ` : ''}
+
+                <!-- Đường đo chiều rộng dòng sông nổi bật trên mặt nước (Bước 10) -->
+                ${step >= 10 ? `
+                    <line x1="${Ax}" y1="${actualAy}" x2="${Bx}" y2="${By}" stroke="#EF4444" stroke-width="6"/>
+                    <rect x="${Ax + 14}" y="${(actualAy + By)/2 - 17}" width="128" height="34" rx="9" fill="#EF4444"/>
+                    <text x="${Ax + 78}" y="${(actualAy + By)/2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">AB = ${fmtVN(riverW)} m</text>
+                ` : ''}
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. ĐIỀU HƯỚNG BÀN PHÍM & KHỞI TẠO TRANG
+         * ------------------------------------------------------------------- */
+        document.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+            const zMap = { zone1: 'z1', zone2: 'z2', zone3: 'z3', zone4: 'z4' };
+            const zk = zMap[currentZone];
+
+            if (e.key === 'ArrowRight' && zk) {
+                e.preventDefault();
+                stepAction(zk, 'next');
+            } else if (e.key === 'ArrowLeft' && zk) {
+                e.preventDefault();
+                stepAction(zk, 'prev');
+            } else if ((e.key === 'm' || e.key === 'M') && ['zone2', 'zone3', 'zone4'].includes(currentZone)) {
+                e.preventDefault();
+                toggleMathLens(currentZone);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
